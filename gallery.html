@@ -4,50 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gallery · SplatPipe</title>
-<meta name="description" content="Real moments and places captured as 4D and 3D Gaussian splats with SplatPipe. Drag any of them to look around.">
-<link rel="canonical" href="https://sablesync.github.io/splatpipe/gallery.html">
+<meta name="description" content="Real moments and places captured as 4D and 3D Gaussian splats with SplatPipe. Open one and drag to look around.">
+<link rel="canonical" href="https://sablesync.github.io/Splatpipe/gallery.html">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#05070e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gallery · SplatPipe">
-<meta property="og:description" content="Real moments and places captured as 4D and 3D Gaussian splats with SplatPipe. Drag any of them to look around.">
-<meta property="og:url" content="https://sablesync.github.io/splatpipe/gallery.html">
-<meta property="og:image" content="https://sablesync.github.io/splatpipe/img/splatpipe-512.png">
+<meta property="og:description" content="Real moments and places captured as 4D and 3D Gaussian splats with SplatPipe. Open one and drag to look around.">
+<meta property="og:url" content="https://sablesync.github.io/Splatpipe/gallery.html">
+<meta property="og:image" content="https://sablesync.github.io/Splatpipe/img/splatpipe-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" href="img/splatpipe.png">
-<link rel="stylesheet" href="styles/site.css?v=1">
-<script src="scripts/site.js?v=1" defer></script>
-<link rel="stylesheet" href="4dgs/player.css?v=20261202a">
+<link rel="stylesheet" href="styles/site.css?v=6">
+<link rel="stylesheet" href="4dgs/player.css?v=5">
+<script src="scripts/site.js?v=6" defer></script>
 <script type="importmap">{ "imports": { "playcanvas": "https://cdn.jsdelivr.net/npm/playcanvas@2.24.1/build/playcanvas.min.mjs" } }</script>
-<script type="module" src="4dgs/player.js?v=20261202a"></script>
+<script type="module" src="scripts/gallery.js?v=6"></script>
 </head>
-<body>
+<body class="dark">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav dark">
   <div class="wrap nav-bar">
     <a class="nav-name" href="index.html"><img src="img/splatpipe.png" alt="" width="28" height="28"><span>SplatPipe</span></a>
     <nav aria-label="Primary">
       <ul class="nav-links">
         <li><a href="updates.html">Updates</a></li>
         <li><a href="gallery.html" aria-current="page">Gallery</a></li>
-        <li><a class="btn btn-primary btn-sm" href="https://github.com/Sablesync/splatpipe/releases/latest/download/SplatPipe-Setup.exe">Download</a></li>
+        <li><a class="btn btn-primary btn-sm" href="https://github.com/Sablesync/Splatpipe/releases/latest/download/SplatPipe-Setup.exe">Download</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="page-hero" aria-labelledby="title">
+<section class="page-hero center" aria-labelledby="title">
   <div class="wrap">
     <p class="eyebrow">Gallery</p>
-    <h1 class="h1" id="title">Made with SplatPipe.</h1>
-    <p class="lead">Drag any of them to look around. On a phone, try Passthrough to see it in your room.</p>
+    <h1 class="h1" id="title">Made with <span class="grad">SplatPipe.</span></h1>
+    <p class="lead">Open one, then drag to look around. On a phone, try Passthrough to see it in your room.</p>
   </div>
 </section>
-<section class="section" style="padding-top: var(--space-6)" aria-label="Gallery">
-  <div class="wrap">
-    <div class="feed" data-feed="4dgs/index.json 3dgs/index.json" aria-label="4D and 3D Gaussian splats">
-      <noscript><p class="lead">The gallery needs JavaScript.</p></noscript>
-    </div>
+<section aria-label="Gallery">
+  <div class="wrap wide">
+    <ul class="grid" data-cards data-viewer aria-label="Splats made with SplatPipe"><li><noscript>The gallery needs JavaScript.</noscript></li></ul>
   </div>
 </section>
 </main>
@@ -58,8 +57,6 @@
       <ul>
         <li><a href="updates.html">Updates</a></li>
         <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="https://github.com/Sablesync/splatpipe/issues" rel="noopener">Report a problem</a></li>
-        <li><a href="https://github.com/Sablesync" rel="noopener">GitHub</a></li>
       </ul>
     </nav>
   </div>

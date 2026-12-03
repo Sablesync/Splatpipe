@@ -1654,3 +1654,6 @@ async function initFeed(feed) {
   players.forEach((p) => io.observe(p.root));
 }
 for (const feed of document.querySelectorAll('[data-feed]')) initFeed(feed);
+
+// SplatPipe site: scripts/gallery.js opens one splat at a time in its full-screen viewer
+export { Player, postHTML };

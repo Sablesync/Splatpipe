@@ -329,3 +329,8 @@ body.ar-page { margin: 0; background: #000; overscroll-behavior: none; }
   .s4d.has-menu .s4d-controls { flex-wrap: nowrap; border-radius: var(--r-full); }
   .s4d.has-menu.s4d-still .s4d-controls, .s4d.has-menu.is-still .s4d-controls { display: none; }
 }
+
+/* SplatPipe site: crossfade. The poster stays visible while the scene loads, then the 3D view fades in over it. */
+.s4d:not(.s4d-arview) .s4d-canvas { opacity: 0; transition: opacity .7s var(--ease-out); }
+.s4d.is-live .s4d-canvas { opacity: 1; }
+.s4d.is-live .s4d-poster { transition-duration: .7s; }

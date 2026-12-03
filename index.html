@@ -5,80 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SplatPipe · Turn video into Gaussian splats</title>
 <meta name="description" content="SplatPipe turns your videos into 3D and 4D Gaussian splats on your own Windows PC. Download the installer, add a video, press Run.">
-<link rel="canonical" href="https://sablesync.github.io/splatpipe/">
+<link rel="canonical" href="https://sablesync.github.io/Splatpipe/">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#05070e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SplatPipe · Turn video into Gaussian splats">
 <meta property="og:description" content="SplatPipe turns your videos into 3D and 4D Gaussian splats on your own Windows PC. Download the installer, add a video, press Run.">
-<meta property="og:url" content="https://sablesync.github.io/splatpipe/">
-<meta property="og:image" content="https://sablesync.github.io/splatpipe/img/splatpipe-512.png">
+<meta property="og:url" content="https://sablesync.github.io/Splatpipe/">
+<meta property="og:image" content="https://sablesync.github.io/Splatpipe/img/splatpipe-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" href="img/splatpipe.png">
-<link rel="stylesheet" href="styles/site.css?v=1">
-<script src="scripts/site.js?v=1" defer></script>
+<link rel="stylesheet" href="styles/site.css?v=6">
+<script src="scripts/site.js?v=6" defer></script>
+<script type="module" src="scripts/gallery.js?v=6"></script>
+<script type="module" src="scripts/logo3d.js?v=8"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav dark">
   <div class="wrap nav-bar">
     <a class="nav-name" href="index.html"><img src="img/splatpipe.png" alt="" width="28" height="28"><span>SplatPipe</span></a>
     <nav aria-label="Primary">
       <ul class="nav-links">
         <li><a href="updates.html">Updates</a></li>
         <li><a href="gallery.html">Gallery</a></li>
-        <li><a class="btn btn-primary btn-sm" href="https://github.com/Sablesync/splatpipe/releases/latest/download/SplatPipe-Setup.exe">Download</a></li>
+        <li><a class="btn btn-primary btn-sm" href="https://github.com/Sablesync/Splatpipe/releases/latest/download/SplatPipe-Setup.exe">Download</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="title">
+<section class="hero dark" aria-labelledby="title">
   <div class="wrap">
-    <img class="hero-icon" src="img/splatpipe-512.png" alt="SplatPipe" width="96" height="96">
-    <h1 id="title">Video in. Splat out.</h1>
+    <div class="hero-logo" data-logo3d><img src="img/splatpipe-512.png" alt="SplatPipe" width="208" height="208"></div>
+    <h1 id="title"><span>Video in.</span><span class="grad">Splat out.</span></h1>
     <p class="lead">SplatPipe turns your footage into 3D and 4D Gaussian splats, right on your own PC.</p>
     <div class="actions">
-      <a class="btn btn-primary btn-lg" href="https://github.com/Sablesync/splatpipe/releases/latest/download/SplatPipe-Setup.exe"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg> Download for Windows</a>
-      <a class="btn btn-secondary btn-lg" href="gallery.html">See what it makes</a>
+      <a class="btn btn-primary btn-lg" href="https://github.com/Sablesync/Splatpipe/releases/latest/download/SplatPipe-Setup.exe"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg> Download for Windows</a>
+      <a class="btn btn-secondary btn-lg" href="gallery.html">Open the gallery</a>
     </div>
     <p class="hero-note">Version <span data-version>2.0</span><span class="sep">·</span>Windows 10 and 11<span class="sep">·</span>Installs for you only, no admin needed</p>
     <p class="hero-note">The first launch downloads about 0.7&nbsp;GB of tools. If Windows SmartScreen warns, choose <em>More info</em>, then <em>Run anyway</em>.</p>
   </div>
 </section>
 
-<section class="section tint" aria-labelledby="how">
+<section class="shelf dark" aria-labelledby="made">
+  <div class="wrap">
+    <div class="shelf-head">
+      <h2 class="h2" id="made">Made with SplatPipe</h2>
+      <a class="more" href="gallery.html">See them all</a>
+    </div>
+  </div>
+  <ul class="rail" data-cards data-limit="6" aria-label="Splats made with SplatPipe"></ul>
+  <noscript><div class="wrap"><p><a href="gallery.html">Open the gallery</a></p></div></noscript>
+</section>
+
+<section class="section" aria-labelledby="how">
   <div class="wrap">
     <h2 class="h2" id="how">Three steps.</h2>
     <ol class="steps">
-      <li><h3>Install</h3><p>Run the installer. SplatPipe opens and sets up everything it needs by itself.</p></li>
-      <li><h3>Add a video</h3><p>Pick what to make, a 3D splat or a moving 4D one, and drop in your footage.</p></li>
-      <li><h3>Press Run</h3><p>Watch it work, step by step. When it finishes, your splat is waiting in Recent Results.</p></li>
+      <li class="step"><span class="step-n">1</span><h3>Install</h3><p>Run the installer. SplatPipe opens and sets up everything it needs by itself.</p></li>
+      <li class="step"><span class="step-n">2</span><h3>Add a video</h3><p>Pick what to make, a 3D splat or a moving 4D one, and drop in your footage.</p></li>
+      <li class="step"><span class="step-n">3</span><h3>Press Run</h3><p>Watch it work, step by step. When it finishes, your splat is waiting in Recent Results.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="section" aria-labelledby="new">
+<section class="section" style="padding-top: 0" aria-labelledby="new">
   <div class="wrap">
     <div class="section-head">
       <h2 class="h2" id="new">What’s new</h2>
       <a class="more" href="updates.html">All updates</a>
     </div>
     <div id="latest"><noscript><p><a href="updates.html">See every update</a>.</p></noscript></div>
-  </div>
-</section>
-
-<section class="section tint" aria-labelledby="made">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" id="made">Made with SplatPipe</h2>
-      <a class="more" href="gallery.html">Open the gallery</a>
-    </div>
-    <ul class="thumbs">
-      <li><a href="gallery.html"><img src="3dgs/truck/poster.jpg" alt="A truck in a lot, as a 3D Gaussian splat" width="1440" height="900" loading="lazy"><span>Truck · 3D</span></a></li>
-      <li><a href="gallery.html"><img src="4dgs/flame_steak_10s/poster.jpg" alt="A cook searing steak, as a moving 4D Gaussian splat" width="1440" height="900" loading="lazy"><span>Flame steak · 4D</span></a></li>
-      <li><a href="gallery.html"><img src="4dgs/coffee_martini_3s/poster.jpg" alt="A bartender pouring a coffee martini, as a moving 4D Gaussian splat" width="1440" height="900" loading="lazy"><span>Coffee martini · 4D</span></a></li>
-    </ul>
   </div>
 </section>
 </main>
@@ -89,8 +89,6 @@
       <ul>
         <li><a href="updates.html">Updates</a></li>
         <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="https://github.com/Sablesync/splatpipe/issues" rel="noopener">Report a problem</a></li>
-        <li><a href="https://github.com/Sablesync" rel="noopener">GitHub</a></li>
       </ul>
     </nav>
   </div>

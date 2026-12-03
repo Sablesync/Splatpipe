@@ -12,7 +12,8 @@
    "usdz_size": "47 MB",
    "ar": "3dgs/ar.html?s=truck",
    "ar_qr": "3dgs/truck/ar-qr.svg",
-   "credit": "Footage: <a href=\"https://www.tanksandtemples.org/\">Tanks and Temples benchmark</a> (Knapitsch et al., SIGGRAPH 2017). Trained into a 3D Gaussian splat with SplatPipe."
+   "credit": "Footage: <a href=\"https://www.tanksandtemples.org/\">Tanks and Temples benchmark</a> (Knapitsch et al., SIGGRAPH 2017). Trained into a 3D Gaussian splat with SplatPipe.",
+   "focus": "30% 50%"
   }
  ]
 }
