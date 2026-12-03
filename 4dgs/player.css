@@ -1,0 +1,331 @@
+/* 4DGS player: sits in a .feature card's .shot slot and uses the site's tokens. */
+.s4d { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: clip; background: #0b0b0c;
+  --s4d-bg: #0b0b0c; box-shadow: 0 0 0 1px var(--sep) inset; }
+.s4d-poster, .s4d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.s4d-poster { object-fit: cover; filter: var(--img-filter); transition: opacity var(--dur-base) var(--ease-out); }
+.s4d-canvas { touch-action: none; outline: none; cursor: grab; }
+.s4d-canvas:active { cursor: grabbing; }
+.s4d.is-live .s4d-poster { opacity: 0; pointer-events: none; }
+
+.s4d-cover { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: var(--space-3);
+  background: linear-gradient(180deg, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .45)); color: #fff; text-align: center; }
+.s4d.is-live .s4d-cover { display: none; }
+.s4d-start { gap: 8px; }
+.s4d-start:disabled { opacity: .7; cursor: progress; }
+.s4d-note { font-size: var(--t-cap); color: rgb(255 255 255 / .85); }
+.s4d-status { font-size: var(--t-cap); color: rgb(255 255 255 / .9); min-height: 1.2em; }
+.s4d-bar { width: 220px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .25); overflow: hidden; display: none; }
+.s4d-bar > div { height: 100%; width: 0; background: #fff; transition: width var(--dur-fast) linear; }
+.s4d.is-loading .s4d-bar { display: block; }
+
+.s4d-controls { position: absolute; left: var(--space-3); right: var(--space-3); bottom: var(--space-3); display: none;
+  align-items: center; gap: var(--space-2); padding: 6px 10px 6px 6px; border-radius: var(--r-full); color: #f5f5f7;
+  background: rgb(22 22 24 / .62); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.s4d.is-live .s4d-controls { display: flex; }
+/* a still 3DGS: no timeline, only the view buttons */
+.s4d.is-still .s4d-play, .s4d.is-still .s4d-scrub, .s4d.is-still .s4d-time, .s4d.is-still .s4d-speed, .s4d-still .s4d-speed, .s4d-still .s4d-play, .s4d-still .s4d-scrub, .s4d-still .s4d-time { display: none; }
+.s4d-controls button { min-height: 32px; min-width: 32px; padding: 0 12px; border: 0; border-radius: var(--r-full);
+  background: rgb(255 255 255 / .12); color: inherit; font: 500 .8125rem/1 var(--sans); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out); }
+.s4d-controls button:hover { background: rgb(255 255 255 / .2); }
+.s4d-controls button[aria-pressed="true"] { background: #fff; color: #1d1d1f; }
+.s4d-play { padding: 0 !important; width: 32px; background: var(--accent) !important; color: var(--on-accent) !important; }
+.s4d-play::before { content: "❚❚"; font-size: .7rem; letter-spacing: -1px; }
+.s4d-play[data-state="paused"]::before { content: "▶"; font-size: .8rem; }
+.s4d-scrub { flex: 1; min-width: 60px; accent-color: #fff; }
+.s4d-time { font: 500 .75rem/1 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .85;
+  flex: none; text-align: right; }
+/* buttons keep their size and never wrap: only the scrubber gives way when the bar is short of room */
+.s4d-controls button { flex: none; white-space: nowrap; }
+/* playback speed dial */
+.s4d-controls .s4d-dial { position: relative; width: 34px; min-width: 34px; height: 34px; padding: 0 !important; display: grid; place-items: center;
+  background: none; touch-action: none; cursor: ns-resize; }
+.s4d-controls .s4d-dial:hover { background: rgb(255 255 255 / .12); }
+.s4d-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
+.s4d-dial-track { stroke: rgb(255 255 255 / .22); }
+.s4d-dial-fill { stroke: #fff; }
+.s4d-dial-val { font: 600 .625rem/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; pointer-events: none; }
+.s4d-dial:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.s4d-hint { position: absolute; top: var(--space-3); left: 50%; transform: translateX(-50%); display: none; padding: 5px 12px;
+  border-radius: var(--r-full); font-size: .75rem; color: #f5f5f7; background: rgb(22 22 24 / .55); pointer-events: none; white-space: nowrap; }
+.s4d.is-live .s4d-hint { display: block; animation: s4d-fade 5s var(--ease-out) forwards; }
+@keyframes s4d-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.s4d-tools { position: absolute; top: var(--space-3); right: var(--space-3); display: none; gap: 6px; z-index: 2; }
+.s4d.is-live .s4d-tools { display: flex; }
+.s4d-tools button { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border: 0; border-radius: var(--r-full);
+  color: #f5f5f7; background: rgb(22 22 24 / .62); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
+.s4d-tools button:hover { background: rgb(60 60 64 / .75); }
+.s4d-tools button[aria-pressed="true"] { background: #fff; color: #1d1d1f; }
+.s4d-tools svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+/* full screen: the real thing where the browser allows it, a full-window view on iPhone (no element full screen there) */
+.s4d:fullscreen, .s4d.is-full { aspect-ratio: auto; width: 100vw; height: 100vh; border-radius: 0; }
+.s4d.is-full { position: fixed; inset: 0; z-index: 1000; height: 100dvh; }
+html.s4d-noscroll, html.s4d-noscroll body { overflow: hidden; }
+@media (max-width: 560px) { .s4d-time { display: none; } .s4d-controls button { padding: 0 9px; } }
+@media (prefers-reduced-motion: reduce) { .s4d.is-live .s4d-hint { animation: none; } }
+
+/* "More 4D clips": a quiet disclosure under the player */
+.s4d-more { margin-top: var(--space-3); }
+.s4d-more-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 2px; border: 0; background: none;
+  color: var(--accent); font: 500 .9375rem/1 var(--sans); cursor: pointer; border-radius: 6px; }
+.s4d-more-toggle::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg); transition: transform var(--dur-fast) var(--ease-out); }
+.s4d-more-toggle[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+.s4d-more-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+.s4d-more-list[hidden] { display: none; }
+.s4d-more-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.s4d-more-list button { width: 100%; display: grid; gap: 6px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.s4d-more-list img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; filter: var(--img-filter);
+  box-shadow: 0 0 0 1px var(--sep) inset; transition: box-shadow var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out); }
+.s4d-more-list button:hover img { opacity: .85; }
+.s4d-more-list button[aria-current="true"] img { box-shadow: 0 0 0 2px var(--accent); }
+.s4d-more-list span { display: grid; gap: 2px; }
+.s4d-more-list b { font-size: .8125rem; font-weight: 600; }
+.s4d-more-list small { font-size: .75rem; opacity: .7; }
+@media (max-width: 560px) { .s4d-more-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .s4d-more-list b { font-size: .75rem; } }
+/* the card's image slot holds the player plus the clip list, so it drops its own frame */
+.shot.s4d-shot { aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; border-radius: 0; }
+
+/* "See it in your space": QR to the AR Quick Look file, plus direct links */
+.s4d-ar { display: flex; align-items: center; gap: var(--space-4); margin: var(--space-4) 0; padding: var(--space-3);
+  border-radius: var(--r-lg); background: var(--bg-2); box-shadow: 0 0 0 1px var(--sep) inset; }
+.s4d-qr { flex: none; display: block; line-height: 0; border-radius: 10px; overflow: hidden; background: #fff; }
+.s4d-qr img { width: 104px; height: 104px; display: block; image-rendering: pixelated; }
+.s4d-ar p { margin: 0; }
+.s4d-ar-title { font-weight: 600; }
+.s4d-ar-body { color: var(--fg-2); font-size: .9375rem; margin-top: 2px !important; }
+.s4d-ar-links { margin-top: var(--space-2) !important; font-size: .9375rem; line-height: 1.6; }
+.s4d-ar-links span { font-size: .8125rem; opacity: .7; margin-left: 4px; }
+/* on a phone the camera can't scan its own screen: drop the code, keep the links */
+@media (pointer: coarse) and (max-width: 820px) { .s4d-qr { display: none; } .s4d-ar-body { display: none; } }
+
+/* AR page: the clip fills the screen; the phone's camera shows behind the splats */
+body.ar-page { margin: 0; background: #000; overscroll-behavior: none; }
+.s4d.s4d-arview { position: fixed; inset: 0; width: 100vw; height: 100dvh; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+.s4d-cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+/* tracking only (hands, Instructor mode without AR): the camera runs but stays hidden; opacity, not display:none,
+   so phones keep delivering frames */
+.s4d.has-cam .s4d-cam { opacity: 1; }
+.s4d .s4d-cam { z-index: 0; }
+.s4d.has-cam .s4d-poster { display: none; }
+.s4d-arview .s4d-canvas { cursor: default; }
+.s4d-close { position: absolute; top: calc(env(safe-area-inset-top) + 12px); left: 12px; z-index: 3; width: 40px; height: 40px;
+  display: grid; place-items: center; border-radius: var(--r-full); color: #f5f5f7; background: rgb(22 22 24 / .62);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.s4d-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.s4d-campanel { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 84px); transform: translateX(-50%); z-index: 3;
+  width: min(340px, calc(100% - 32px)); display: none; gap: 6px; justify-items: center; text-align: center; padding: 16px;
+  border-radius: 20px; color: #f5f5f7; background: rgb(22 22 24 / .72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.s4d-campanel p { margin: 0; }
+.s4d-camtitle { font-weight: 600; }
+.s4d-camnote { font-size: .8125rem; opacity: .8; margin-bottom: 6px !important; }
+.s4d-arview.is-live .s4d-campanel { display: grid; }
+.s4d-arview.ar-on .s4d-campanel { display: none; }
+.s4d-arview .s4d-controls { bottom: calc(env(safe-area-inset-bottom) + 12px); }
+.s4d-arview .s4d-hint { top: calc(env(safe-area-inset-top) + 64px); max-width: calc(100% - 32px); white-space: normal; text-align: center; }
+.s4d-arview:not(.ar-on) .s4d-hint { display: none; }
+/* hand tracking: a ring follows each hand's pinch point and fills in while pinching */
+.s4d-handdot { position: absolute; left: 0; top: 0; z-index: 2; width: 36px; height: 36px; margin: -18px 0 0 -18px; pointer-events: none;
+  border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .35), 0 2px 10px rgb(0 0 0 / .35);
+  transition: transform 90ms linear, background var(--dur-fast) var(--ease-out), scale var(--dur-fast) var(--ease-out); will-change: transform; }
+.s4d-handdot.is-pinching { background: var(--accent); border-color: #fff; scale: .7; }
+.s4d-handdot[hidden] { display: none; }
+.s4d-handhint, .s4d-teachhint, .s4d-handnote { position: absolute; left: 50%; transform: translateX(-50%); z-index: 3; margin: 0; padding: 5px 12px;
+  border-radius: var(--r-full); font-size: .75rem; color: #f5f5f7; background: rgb(22 22 24 / .55); pointer-events: none;
+  text-align: center; width: max-content; max-width: calc(100% - 32px); display: none; }
+.s4d-handhint { top: calc(env(safe-area-inset-top) + 64px); }
+.s4d.hands-on .s4d-handhint { display: block; animation: s4d-fade 6s var(--ease-out) forwards; }
+.s4d.hands-on .s4d-hint, .s4d.teach-on .s4d-hint { display: none; }
+.s4d-teachhint { top: calc(env(safe-area-inset-top) + 98px); }
+.s4d.teach-on .s4d-teachhint { display: block; animation: s4d-fade 6s var(--ease-out) forwards; }
+.s4d.vision-loading .s4d-teachhint::after { content: " · Loading…"; }
+.s4d.vision-loading .s4d-handhint::after { content: " · Loading…"; }
+.s4d-handnote { bottom: calc(env(safe-area-inset-bottom) + 72px); }
+.s4d-handnote:not(:empty) { display: block; }
+.s4d.cam-mirror .s4d-cam { transform: scaleX(-1); }   /* selfie camera / webcam: show it like a mirror */
+.s4d .s4d-flip { display: none; }
+.s4d.has-cams .s4d-flip { display: grid; }               /* only when there's a second camera */
+
+/* phones: frosted glass over a moving camera or 3D view is re-blurred every frame, which slows iPhones down.
+   A solid dark panel looks nearly the same and costs nothing. */
+@media (pointer: coarse) {
+  .s4d-controls, .s4d-tools button, .s4d-close, .s4d-campanel, .s4d-hint, .s4d-handhint, .s4d-teachhint, .s4d-handnote {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .s4d-controls, .s4d-tools button, .s4d-close { background: rgb(22 22 24 / .82); }
+  .s4d-campanel { background: rgb(22 22 24 / .9); }
+}
+
+/* occlusion: the live camera redrawn over the 3D view where your hands or people are, so they pass in front */
+.s4d-occ { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.s4d:not(.cam-on) .s4d-occ { display: none; }
+/* teaching without AR: the "Turn on camera" panel shrinks to just its button, out of the way */
+.s4d-arview.teach-on:not(.ar-on) .s4d-campanel, .s4d-arview.hands-on:not(.ar-on) .s4d-campanel {
+  width: auto; padding: 0; background: none !important; bottom: calc(env(safe-area-inset-bottom) + 72px); }
+.s4d-arview.teach-on:not(.ar-on) .s4d-campanel > :not(.s4d-camera),
+.s4d-arview.hands-on:not(.ar-on) .s4d-campanel > :not(.s4d-camera) { display: none; }
+/* the tools wrap onto a second row in a narrow card instead of running off its left edge */
+.s4d-tools { flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 2 * var(--space-3)); }
+
+/* 3DGS: the USDZ download next to the AR QR */
+.s3d-download { display: flex; align-items: center; gap: var(--space-4); margin: var(--space-4) 0; padding: var(--space-3);
+  border-radius: var(--r-lg); background: var(--bg-2); box-shadow: 0 0 0 1px var(--sep) inset; }
+.s3d-download p { margin: 0; }
+@media (pointer: coarse) and (max-width: 820px) { .s3d-download .s4d-qr { display: none; } }
+
+/* Galleries: swipe the posters under the player, or use the < > buttons on it */
+.s4d-prev, .s4d-next { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 40px; height: 40px;
+  border: 0; border-radius: var(--r-full); background: rgb(0 0 0 / .45); color: #fff; display: grid; place-items: center;
+  cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.s4d-prev { left: var(--space-3); } .s4d-next { right: var(--space-3); }
+.s4d-prev:hover, .s4d-next:hover { background: rgb(0 0 0 / .6); }
+.s4d-prev svg, .s4d-next svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.s4d-prev[hidden], .s4d-next[hidden], .s4d-strip[hidden] { display: none; }
+.s4d-strip { display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-2) 40%;
+  margin-top: var(--space-2); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.s4d-strip::-webkit-scrollbar { display: none; }
+.s4d-strip button { flex: none; scroll-snap-align: center; display: grid; gap: 4px; padding: 0; border: 0; background: none;
+  color: var(--fg-2); font: inherit; font-size: .8125rem; cursor: pointer; opacity: .6; transition: opacity .2s var(--ease-out); }
+.s4d-strip button[aria-selected="true"] { opacity: 1; color: var(--fg); }
+.s4d-strip img { width: 120px; height: 75px; object-fit: cover; border-radius: 10px; display: block; }
+.s4d-strip button[aria-selected="true"] img { box-shadow: 0 0 0 2px var(--accent); }
+.s4d-strip button:focus-visible img { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 3DGS AR page: the USDZ download (iPhone Quick Look can't draw splats, so phones view the splat here) */
+.s3d-get { position: absolute; top: calc(var(--space-3) + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  z-index: 4; min-height: 36px; padding: 0 16px; font-size: .875rem; background: rgb(0 0 0 / .5); color: #fff;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.s3d-get:hover { color: #fff; background: rgb(0 0 0 / .65); }
+.s3d-get.is-asked { background: var(--accent); color: var(--on-accent); }
+
+/* Home: the headshot at the top of the hero (index.html), turning all the way round. Portrait, sized to the hero, never full
+   screen (data-nofull). Same tools and gestures as the other splats. */
+.s4d.s4d-headshot { aspect-ratio: 4 / 5; width: min(100%, 460px); margin-bottom: var(--space-6); border-radius: var(--r-xl); }
+.s4d-headshot .s4d-cover { background: none; align-content: end; padding-bottom: var(--space-6); }
+.s4d-headshot .s4d-controls { width: fit-content; max-width: calc(100% - 2 * var(--space-3)); margin-inline: auto; }
+.s4d-headshot .s4d-hint { white-space: nowrap; }
+@media (max-width: 520px) { .s4d.s4d-headshot { margin-bottom: var(--space-5); } }
+
+/* Fit any screen. The player takes its width from the page and never pushes the page wider than the window
+   (inline-size containment), and adapts to its own width (container queries), wherever it sits. */
+.s4d { container: s4d / inline-size; max-width: 100%; }
+.s4d-shot { container: s4dslot / inline-size; }
+.s4d-shot, .s4d-strip, .s4d-more { min-width: 0; max-width: 100%; }
+/* a narrow slot (phones, under 440 px): a square player, so the scene keeps its room above the controls */
+@container s4dslot (max-width: 440px) {
+  .s4d:not(.s4d-arview):not(:fullscreen):not(.is-full) { aspect-ratio: 1 / 1; }
+}
+/* a narrow player: the bar folds onto two rows (playback on top, views underneath); narrower still, the views read
+   1 2 3 4 and the drag hint steps aside for the tools */
+@container s4d (max-width: 640px) {
+  .s4d-controls { flex-wrap: wrap; justify-content: center; row-gap: 6px; padding: 6px; border-radius: 20px; }
+  .s4d-controls::before { content: ""; order: 1; flex-basis: 100%; height: 0; }
+  .s4d-controls > [data-view], .s4d-controls > .s4d-tilt { order: 2; }
+  .s4d-still .s4d-controls::before, .s4d.is-still .s4d-controls::before { display: none; }
+}
+@container s4d (max-width: 560px) {
+  .s4d-vword { display: none; }
+  .s4d-controls > [data-view] { min-width: 32px; padding: 0 10px; }
+  .s4d-hint { display: none !important; }
+}
+/* a very narrow player: smaller controls, and the clock gives way to the scrubber */
+@container s4d (max-width: 380px) {
+  .s4d-controls { gap: 6px; }
+  .s4d-controls button { font-size: .75rem; }
+  .s4d-time { display: none; }
+  .s4d-tools { gap: 4px; }
+  .s4d-tools button { width: 30px; height: 30px; }
+  .s4d-prev, .s4d-next { width: 34px; height: 34px; }
+}
+
+/* ---- The Home headshot: always on white (light and dark mode), no frame ---- */
+.s4d.s4d-headshot { --s4d-bg: #ffffff; background: #ffffff; box-shadow: none; }
+.s4d-headshot .s4d-status { color: #6e6e73; }
+.s4d-headshot .s4d-bar { background: rgb(0 0 0 / .1); }
+.s4d-headshot .s4d-bar > div { background: var(--accent); }
+/* on the page colour (white in light mode) a pressed control is white too: a soft shadow keeps its edge */
+:is(.s4d-headshot, .s4d-post) :is(.s4d-tools, .s4d-controls) button[aria-pressed="true"],
+:is(.s4d-headshot, .s4d-post) .s4d-menu-btn[aria-expanded="true"] { box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 2px 8px rgb(0 0 0 / .22); }
+
+/* ---- The gallery (Work page): one splat at a time, like a store's front page ----
+   Each splat on its own, on black (only the Home headshot is on white), as big as the screen: on a computer the full width and nearly a screen tall,
+   one after another; on a phone a single portrait slide that fills the screen, the page settling on each in turn.
+   A short title and one line sit underneath. */
+.feed { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-9); }
+.feed + .feature { margin-top: var(--space-9); }
+.feed:not(.is-ready) { min-height: 60vh; }
+.post { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.s4d.s4d-post { --s4d-bg: #0b0b0c; background: #0b0b0c; width: 100%; aspect-ratio: auto;
+  height: clamp(420px, calc(100svh - 64px - 120px), 1100px); border-radius: var(--r-lg); box-shadow: none; }
+/* phones and small tablets: slides, one portrait per screen, edge to edge */
+@media (max-width: 700px) {
+  html:has(.feed.is-ready) { scroll-snap-type: y proximity; }
+  .feed { gap: 0; margin-inline: calc(-1 * var(--gutter)); }
+  /* the page keeps 72px clear for the menu bar (57px): each slide starts right under it */
+  .post { min-height: calc(100svh - 57px); padding-bottom: var(--space-5); scroll-snap-align: start; scroll-margin-top: -15px; }
+  .s4d.s4d-post { height: calc(100svh - 57px - 132px); min-height: 360px; border-radius: 0; }
+  .post-cap { padding-inline: var(--gutter); }
+}
+/* swipe up and down to scroll the page; drag sideways or pinch to handle the scene */
+.s4d-post .s4d-canvas { touch-action: pan-y; }
+.s4d-post .s4d-hint { display: none !important; }      /* the tools sit where it would; the zoom tip shows when needed */
+.post-cap { display: grid; gap: 4px; }
+.post-title { font-size: 1.0625rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.012em; color: var(--fg); }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; font-size: var(--t-cap); color: var(--fg-2); }
+.post-meta > * + *::before { content: "·"; margin: 0 8px; color: var(--fg-3); }
+.post-meta a, .post-meta summary { color: var(--accent); text-decoration: none; cursor: pointer; }
+.post-meta a:hover, .post-meta summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.post-credit { font-size: .75rem; line-height: 1.45; color: var(--fg-3); }
+.post-credit a { color: inherit; }
+.post-qr { position: relative; }
+.post-qr > summary { list-style: none; display: inline; }
+.post-qr > summary::-webkit-details-marker { display: none; }
+.post-qr:not([open]) .post-qr-pop { display: none; }
+.post-qr-pop { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 5; width: 220px; display: grid; gap: var(--space-2);
+  justify-items: center; padding: var(--space-4); border-radius: var(--r-lg); background: var(--bg-elev); color: var(--fg-2);
+  font-size: var(--t-cap); text-align: center; box-shadow: var(--shadow-2), 0 0 0 1px var(--sep); }
+.post-qr-pop img { width: 132px; height: 132px; border-radius: 8px; }
+@media (pointer: coarse) { .post-qr { display: none; } }          /* already on the phone: Open in AR is the way in */
+
+/* "Pinch, or hold Ctrl and scroll, to zoom": the wheel scrolls the feed, so a hint says how to zoom */
+.s4d-zoomhint { position: absolute; left: 50%; top: 50%; z-index: 4; margin: 0; padding: 10px 16px; transform: translate(-50%, -50%);
+  border-radius: var(--r-full); background: rgb(22 22 24 / .8); color: #fff; font: 500 .875rem/1.2 var(--sans);
+  white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+.s4d-zoomhint.is-on { opacity: 1; }
+
+/* ---- ☰ menu (data-menu): in a narrow player the tools become a labelled list, with the views underneath ---- */
+.s4d-menu-btn { position: absolute; top: var(--space-3); right: var(--space-3); z-index: 3; display: none; width: 36px; height: 36px;
+  padding: 0; place-items: center; border: 0; border-radius: var(--r-full); color: #fff; cursor: pointer;
+  background: rgb(22 22 24 / .62); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.s4d-menu-btn:hover { background: rgb(60 60 64 / .75); }
+.s4d-menu-btn[aria-expanded="true"] { background: #fff; color: #1d1d1f; }
+.s4d-menu-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.s4d-menu-btn:focus-visible, .s4d-tools button:focus-visible, .s4d-menu-views button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.s4d-menu-views { display: none; }
+@container s4d (max-width: 560px) {
+  .s4d.has-menu.is-live .s4d-menu-btn { display: grid; }
+  .s4d.has-menu .s4d-tools { display: none; }
+  .s4d.has-menu.menu-open .s4d-tools { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 2px;
+    top: calc(var(--space-3) + 44px); right: var(--space-3); width: min(290px, calc(100% - 2 * var(--space-3))); max-width: none;
+    max-height: calc(100% - 56px - 2 * var(--space-3)); overflow: auto; padding: 6px; border-radius: 16px;
+    background: rgb(22 22 24 / .92); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+  .s4d.has-menu.menu-open .s4d-tools > button { width: 100%; height: auto; min-height: 40px; display: flex; align-items: center;
+    gap: 12px; padding: 8px 12px; border-radius: 10px; background: none; color: #f5f5f7; text-align: left;
+    font: 500 .875rem/1.25 var(--sans); }
+  .s4d.has-menu.menu-open .s4d-tools > button::after { content: attr(aria-label); }
+  .s4d.has-menu.menu-open .s4d-tools > button svg { flex: none; }
+  .s4d.has-menu.menu-open .s4d-tools > button:hover { background: rgb(255 255 255 / .1); }
+  .s4d.has-menu.menu-open .s4d-tools > button[aria-pressed="true"] { background: rgb(255 255 255 / .18); color: #fff; }
+  .s4d.has-menu.menu-open .s4d-tools > .s4d-flip { display: none; }
+  .s4d.has-menu.has-cams.menu-open .s4d-tools > .s4d-flip { display: flex; }
+  .s4d.has-menu.menu-open .s4d-menu-views { display: flex; gap: 6px; margin-top: 4px; padding: 8px 6px 4px;
+    border-top: 1px solid rgb(255 255 255 / .14); }
+  .s4d-menu-views button { flex: 1; min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-full); cursor: pointer;
+    background: rgb(255 255 255 / .12); color: #f5f5f7; font: 500 .8125rem/1 var(--sans); }
+  .s4d-menu-views button[aria-pressed="true"] { background: #fff; color: #1d1d1f; }
+  /* the bar keeps only playback; a still splat has no bar at all */
+  .s4d.has-menu .s4d-controls > [data-view], .s4d.has-menu .s4d-controls > .s4d-tilt, .s4d.has-menu .s4d-controls::before { display: none; }
+  .s4d.has-menu .s4d-controls { flex-wrap: nowrap; border-radius: var(--r-full); }
+  .s4d.has-menu.s4d-still .s4d-controls, .s4d.has-menu.is-still .s4d-controls { display: none; }
+}

@@ -1,0 +1,16 @@
+{
+  "releases": [
+    {
+      "version": "2.0",
+      "date": "2026-12-03",
+      "title": "One app, from video to splat",
+      "notes": [
+        "SplatPipe is now a single standalone app. It sets your computer up, runs the pipeline and shows every result. No ComfyUI and no terminal.",
+        "Five routes: 3D Splat, 3D in LichtFeld, Dataset Only, 4D in LichtFeld and 4D Splat.",
+        "Trainings in LichtFeld Studio show live inside SplatPipe, with Pause, Stop & Save and Save Snapshot.",
+        "Setup installs ffmpeg, COLMAP, Brush and splat-transform with one button.",
+        "A built-in MCP server lets agents such as Claude Code run SplatPipe for you."
+      ]
+    }
+  ]
+}
