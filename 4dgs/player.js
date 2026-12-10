@@ -1169,8 +1169,8 @@ class Player {
       this.root.classList.toggle('is-still', !!dec.still);
       this.playing = !reduceMotion && !dec.still;
       // show passers-by that it's 3D: sway side to side and ease in and out until someone touches it
-      if (this.spinAlways && !this.ar) { this.limitOn = !dec.still; this.spinYaw = 0; this.setSpin(!this.spinUserOff); }
-      else if (!this.ar) { this.setSpin(true); this.attract = this.spinOn; }
+      if (this.spinAlways && !this.ar) { this.limitOn = false; this.spinYaw = 0; this.setSpin(!this.spinUserOff); }
+      else if (!this.ar && this.root.dataset.spin !== 'off') { this.setSpin(true); this.attract = this.spinOn; }
       this.render();
     } catch (e) {
       if (gen !== this.gen) return;
