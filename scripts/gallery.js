@@ -126,7 +126,7 @@ function initLiveCards() {
 
 // ---------- the viewer ----------
 let playerModule;
-const loadPlayer = () => (playerModule ||= import('../4dgs/player.js?v=4'));
+const loadPlayer = () => (playerModule ||= import('../4dgs/player.js?v=5'));
 
 function initViewer(items) {
   const byName = new Map(items.map((it) => [it.name, it]));
@@ -183,6 +183,9 @@ function initViewer(items) {
       built.set(name, entry);
     }
     stage.replaceChildren(entry.article);
+    // a 4D clip's short recording loops while the full scene loads behind it
+    const loop = entry.article.querySelector('.s4d-loop');
+    if (loop && !matchMedia('(prefers-reduced-motion: reduce)').matches) loop.play().catch(() => {});
     entry.player.start().catch(() => {});
   }
 

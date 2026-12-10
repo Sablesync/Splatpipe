@@ -44,7 +44,8 @@ and the Download button address) to match.
 Export a finished job with the SplatPipe exporter, pointing it at this folder:
 `python web3d.py <job folder> <name> <this repo> --title "..."`. It writes `3dgs/<name>/` and adds the splat to
 `3dgs/index.json`; 4D clips go in `4dgs/` with an entry in `4dgs/index.json`. The new card appears by itself.
-Keep every file under 100 MB. Optional per entry: `"focus": "60% 50%"` picks which part of the picture the portrait
+A 4D clip also wants two short recordings beside its `scene.json`: `card.mp4` (3:4, loops in its card) and `loop.mp4`
+(16:10, loops while the full clip loads). Without them the poster shows. Keep every file under 100 MB. Optional per entry: `"focus": "60% 50%"` picks which part of the picture the portrait
 card shows (the first number moves the crop left to right).
 
 ## Preview locally

@@ -1595,6 +1595,7 @@ function postHTML(it, i) {
   return `<article class="post" data-kind="${it.kind}" id="${id}" aria-labelledby="${id}-title">
   <div class="s4d s4d-post${still ? ' s4d-still' : ''}" data-splat4d data-menu data-wheel="modifier" data-scene="${esc(it.scene)}">
     <img class="s4d-poster" src="${esc(it.poster)}" alt="${esc(it.alt || it.title)}" width="1440" height="900" loading="${i < 1 ? 'eager' : 'lazy'}" decoding="async">
+    ${still ? '' : `<video class="s4d-poster s4d-loop" src="${esc(it.scene.replace('scene.json', 'loop.mp4'))}" muted loop playsinline preload="none" aria-hidden="true"></video>`}
     <canvas class="s4d-canvas" tabindex="0" aria-label="${esc(it.title)}: interactive 3D view. Drag to look around; pinch, or hold Ctrl and scroll, to zoom.${still ? '' : ' Space plays or pauses.'}"></canvas>
     <div class="s4d-cover">
       <button class="btn btn-primary s4d-start" type="button">View in 3D</button>
