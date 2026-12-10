@@ -17,8 +17,8 @@
 <link rel="icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" href="img/splatpipe.png">
 <link rel="stylesheet" href="styles/site.css?v=7">
-<script src="scripts/site.js?v=6" defer></script>
-<script type="module" src="scripts/gallery.js?v=6"></script>
+<script src="scripts/site.js?v=7" defer></script>
+<script type="module" src="scripts/gallery.js?v=7"></script>
 <script type="module" src="scripts/logo3d.js?v=8"></script>
 </head>
 <body>
@@ -71,7 +71,10 @@
 <section class="section" style="padding-top: 0" id="tutorial" aria-labelledby="tutorial-title">
   <div class="wrap">
     <h2 class="h2" id="tutorial-title">Watch the tutorial.</h2>
-    <video class="release-video tutorial-video" src="videos/tutorial.mp4" controls playsinline preload="metadata" aria-label="SplatPipe tutorial video"></video>
+    <div class="tutorial" data-tutorial>
+      <video class="release-video" src="videos/tutorial.mp4" poster="img/tutorial-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="SplatPipe tutorial video"></video>
+      <button type="button" class="tutorial-thumb" aria-label="Play the tutorial"><img src="img/tutorial-poster.jpg" alt="" width="1920" height="823" loading="lazy"><span aria-hidden="true"></span></button>
+    </div>
   </div>
 </section>
 

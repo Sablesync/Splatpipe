@@ -10,6 +10,27 @@
     onScroll();
   }
 
+  // the tutorial plays muted while on screen (browsers block autoplay with sound); its thumbnail covers it when stopped
+  const tutorial = document.querySelector('[data-tutorial]');
+  if (tutorial) {
+    const video = tutorial.querySelector('video');
+    const thumb = tutorial.querySelector('button');
+    let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let leaving = false;
+    video.addEventListener('playing', () => { thumb.hidden = true; });
+    video.addEventListener('pause', () => {
+      if (video.seeking) return;
+      if (!leaving) auto = false;                      // the visitor paused it, so leave it paused
+      leaving = false;
+      thumb.hidden = false;
+    });
+    thumb.addEventListener('click', () => { video.muted = false; video.play(); });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (auto) video.play().catch(() => {}); }
+      else if (!video.paused) { leaving = true; video.pause(); }
+    }, { threshold: 0.5 }).observe(tutorial);
+  }
+
   const targets = {
     latest: document.getElementById('latest'),
     all: document.getElementById('releases'),

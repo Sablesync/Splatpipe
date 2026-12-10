@@ -37,7 +37,7 @@ function card(it, i) {
 
 // ---------- the viewer ----------
 let playerModule;
-const loadPlayer = () => (playerModule ||= import('../4dgs/player.js?v=2'));
+const loadPlayer = () => (playerModule ||= import('../4dgs/player.js?v=3'));
 
 function initViewer(items) {
   const byName = new Map(items.map((it) => [it.name, it]));
@@ -88,7 +88,7 @@ function initViewer(items) {
     if (!entry) {
       const t = document.createElement('template');
       // the page does not scroll in the viewer, so the wheel zooms the scene
-      t.innerHTML = mod.postHTML(it, 0).replace(' data-wheel="modifier"', '');
+      t.innerHTML = mod.postHTML(it, 0).replace(' data-wheel="modifier"', ' data-spin="always" data-spin-speed="15"');
       const article = t.content.firstElementChild;
       entry = { article, player: new mod.Player(article.querySelector('[data-splat4d]')) };
       built.set(name, entry);

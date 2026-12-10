@@ -306,7 +306,12 @@ html.viewer-open { overflow: hidden; }
 .app-get { margin-top: var(--space-6); }
 .app-note { margin-top: var(--space-5); color: var(--fg-2); font-size: var(--t-foot); max-width: 70ch; }
 
-.tutorial-video { margin-top: var(--space-6); }
+.tutorial { position: relative; margin-top: var(--space-6); }
+.tutorial-thumb { position: absolute; inset: 0; display: grid; padding: 0; border: 0; border-radius: var(--r-lg); overflow: hidden; background: #0b2440; cursor: pointer; }
+.tutorial-thumb[hidden] { display: none; }
+.tutorial-thumb img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; }   /* the whole picture: it is wider than the video */
+.tutorial-thumb span { grid-area: 1 / 1; place-self: end center; display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 4%; border-radius: 50%; background: rgb(0 0 0 / .6); }
+.tutorial-thumb span::after { content: ""; margin-left: 5px; border-block: 11px solid transparent; border-left: 18px solid #fff; }
 
 /* ---------- Updates ---------- */
 .release { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: var(--space-3) var(--space-7); padding-block: var(--space-7); border-top: 1px solid var(--sep); }
