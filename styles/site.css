@@ -301,6 +301,14 @@ html.viewer-open { overflow: hidden; }
 
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-5); }
 
+/* ---------- iPhone and iPad app ---------- */
+.app-lead { margin-top: var(--space-4); }
+.app-shots { display: flex; justify-content: center; align-items: flex-end; gap: clamp(12px, 3vw, 40px); margin-top: var(--space-6); }
+.app-shots img { height: auto; min-width: 0; border-radius: var(--r-lg); box-shadow: var(--shadow-2); }
+.app-ipad { width: min(56%, 520px); }
+.app-iphone { width: min(30%, 280px); }
+.app-note { margin-top: var(--space-5); color: var(--fg-2); font-size: var(--t-foot); max-width: 70ch; }
+
 /* ---------- Updates ---------- */
 .release { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: var(--space-3) var(--space-7); padding-block: var(--space-7); border-top: 1px solid var(--sep); }
 .release-meta { display: grid; gap: var(--space-1); align-content: start; }

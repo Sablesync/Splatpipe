@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SplatPipe · Turn video into Gaussian splats</title>
-<meta name="description" content="SplatPipe turns your videos into 3D and 4D Gaussian splats on your own Windows PC. Download the installer, add a video, press Run.">
+<title>SplatPipe · Gaussian splats on iPhone, iPad and Windows</title>
+<meta name="description" content="SplatPipe makes Gaussian splats on your own device: scan with your iPhone or iPad, or turn videos into 3D and 4D splats on your Windows PC.">
 <link rel="canonical" href="https://sablesync.github.io/Splatpipe/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#05070e">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SplatPipe · Turn video into Gaussian splats">
-<meta property="og:description" content="SplatPipe turns your videos into 3D and 4D Gaussian splats on your own Windows PC. Download the installer, add a video, press Run.">
+<meta property="og:title" content="SplatPipe · Gaussian splats on iPhone, iPad and Windows">
+<meta property="og:description" content="SplatPipe makes Gaussian splats on your own device: scan with your iPhone or iPad, or turn videos into 3D and 4D splats on your Windows PC.">
 <meta property="og:url" content="https://sablesync.github.io/Splatpipe/">
 <meta property="og:image" content="https://sablesync.github.io/Splatpipe/img/splatpipe-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" href="img/splatpipe.png">
-<link rel="stylesheet" href="styles/site.css?v=6">
+<link rel="stylesheet" href="styles/site.css?v=7">
 <script src="scripts/site.js?v=6" defer></script>
 <script type="module" src="scripts/gallery.js?v=6"></script>
 <script type="module" src="scripts/logo3d.js?v=8"></script>
@@ -40,13 +40,31 @@
   <div class="wrap">
     <div class="hero-logo" data-logo3d><img src="img/splatpipe-512.png" alt="SplatPipe" width="208" height="208"></div>
     <h1 id="title"><span>Video in.</span><span class="grad">Splat out.</span></h1>
-    <p class="lead">SplatPipe turns your footage into 3D and 4D Gaussian splats, right on your own PC.</p>
+    <p class="lead">SplatPipe turns your footage into 3D and 4D Gaussian splats, right on your own PC. Now on iPhone and iPad too.</p>
     <div class="actions">
       <a class="btn btn-primary btn-lg" href="https://github.com/Sablesync/Splatpipe/releases/latest/download/SplatPipe-Setup.exe"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg> Download for Windows</a>
       <a class="btn btn-secondary btn-lg" href="gallery.html">Open the gallery</a>
     </div>
     <p class="hero-note">Version <span data-version>2.0</span><span class="sep">·</span>Windows 10 and 11<span class="sep">·</span>Installs for you only, no admin needed</p>
     <p class="hero-note">The first launch downloads about 0.7&nbsp;GB of tools. If Windows SmartScreen warns, choose <em>More info</em>, then <em>Run anyway</em>.</p>
+  </div>
+</section>
+
+<section class="section" id="ios" aria-labelledby="ios-title">
+  <div class="wrap">
+    <p class="eyebrow">Now on the App Store</p>
+    <h2 class="h2" id="ios-title">Scan it. Splat it. On iPhone and iPad.</h2>
+    <p class="lead app-lead">Walk around an object or a room, and train a 3D Gaussian splat on the device. No cloud, no upload.</p>
+    <div class="app-shots">
+      <img class="app-ipad" src="img/app/ipad.png" alt="SplatPipe on iPad" width="2048" height="2732" loading="lazy">
+      <img class="app-iphone" src="img/app/iphone.png" alt="SplatPipe on iPhone" width="1206" height="2622" loading="lazy">
+    </div>
+    <ul class="steps">
+      <li class="step"><h3>Scan</h3><p>Guided capture with Apple Object Capture, automatic or with a manual shutter.</p></li>
+      <li class="step"><h3>Train</h3><p>Pick 2,000 to 10,000 steps and watch the splat improve live.</p></li>
+      <li class="step"><h3>Share</h3><p>View, crop and export as .ply or .spz, or send the full capture to your 3D tools.</p></li>
+    </ul>
+    <p class="app-note">Full capture needs an iPhone or iPad with LiDAR, and Object Capture needs iOS 26 or later. Without LiDAR you can still import videos, train and view splats, with reduced capture features.</p>
   </div>
 </section>
 
@@ -63,7 +81,7 @@
 
 <section class="section" aria-labelledby="how">
   <div class="wrap">
-    <h2 class="h2" id="how">Three steps.</h2>
+    <h2 class="h2" id="how">On Windows, three steps.</h2>
     <ol class="steps">
       <li class="step"><span class="step-n">1</span><h3>Install</h3><p>Run the installer. SplatPipe opens and sets up everything it needs by itself.</p></li>
       <li class="step"><span class="step-n">2</span><h3>Add a video</h3><p>Pick what to make, a 3D splat or a moving 4D one, and drop in your footage.</p></li>
