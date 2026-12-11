@@ -11,6 +11,15 @@
    "focus": "50% 50%"
   },
   {
+   "name": "hallway",
+   "title": "Hallway",
+   "scene": "3dgs/hallway/scene.json",
+   "poster": "3dgs/hallway/poster.jpg",
+   "alt": "An indoor floor with several corridors, captured as a Gaussian splat",
+   "status": "5.9 MB download",
+   "credit": "Trained into a 3D Gaussian splat with SplatPipe."
+  },
+  {
    "name": "truck",
    "title": "Truck",
    "scene": "3dgs/truck/scene.json",
