@@ -282,8 +282,9 @@ function initViewer(items) {
 
 const items = await loadItems();
 for (const ul of document.querySelectorAll('[data-cards]')) {
+  const picks = ul.dataset.pick ? ul.dataset.pick.split(/\s+/).map((name) => items.find((it) => it.name === name)).filter(Boolean) : null;
   const n = Number(ul.dataset.limit) || items.length;
-  ul.innerHTML = items.slice(0, n).map(card).join('');
+  ul.innerHTML = (picks || items.slice(0, n)).map(card).join('');
 }
 if (document.querySelector('[data-cards][data-viewer]') && items.length) initViewer(items);
 initControls();

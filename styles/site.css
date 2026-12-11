@@ -117,9 +117,9 @@ html.viewer-open { overflow: hidden; }
 
 /* ---------- Home ---------- */
 .hero { text-align: center; padding-block: clamp(64px, 9vw, 144px) clamp(40px, 5vw, 72px); }
-.hero h1 { font-size: clamp(3rem, 1.6rem + 6vw, 6rem); line-height: 1.02; letter-spacing: -0.025em; }
+.hero h1 { font-size: clamp(2.25rem, 1.1rem + 4.6vw, 4.75rem); line-height: 1.06; letter-spacing: -0.025em; max-width: 17ch; margin-inline: auto; }
 .hero-logo { display: block; width: clamp(96px, 20vw, 128px); height: auto; margin: 0 auto var(--space-5); border-radius: 22.4%; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 18px 50px rgb(106 71 255 / .35); }
-.hero h1 span { display: inline-block; }
+.hero h1 span { display: block; }
 .hero h1 span:last-child { font-style: italic; color: var(--violet); }
 .hero .lead { margin: var(--space-5) auto var(--space-7); }
 .hero .actions { justify-content: center; }
