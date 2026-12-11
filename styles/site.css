@@ -117,10 +117,11 @@ html.viewer-open { overflow: hidden; }
 
 /* ---------- Home ---------- */
 .hero { text-align: center; padding-block: clamp(48px, 7vw, 96px) clamp(32px, 4vw, 56px); }
-.hero h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; max-width: 34ch; margin-inline: auto; }
+.hero h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; max-width: none; margin-inline: auto; text-wrap: balance; }
+@media (min-width: 880px) { .hero h1 { white-space: nowrap; font-size: 2rem; } }
 .hero-logo { display: block; width: 64px; height: auto; margin: 0 auto var(--space-5); border-radius: 22.4%; box-shadow: 0 0 0 1px rgb(255 255 255 / .1); }
 .hero h1 span { display: inline; }
-.hero .lead { margin: var(--space-3) auto var(--space-6); font-size: var(--t-foot); color: var(--fg-3); }
+.hero .lead { margin: var(--space-3) auto var(--space-6); font-size: var(--t-foot); color: var(--fg); }
 .hero .actions { justify-content: center; }
 .hero-note { margin-top: var(--space-5); color: var(--fg-3); font-size: var(--t-cap); }
 .hero-note .sep { margin-inline: .6ch; }
