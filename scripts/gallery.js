@@ -5,7 +5,6 @@
 // To add a splat to the site, add it to one of the two index.json files. Nothing here changes.
 const LISTS = ['4dgs/index.json', '3dgs/index.json'];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const CUBE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5z"/><path d="M2 5l6 3.5L14 5M8 8.5v6"/></svg>';
 const CLOSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
 const PREV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>';
 const NEXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
@@ -22,7 +21,7 @@ async function loadItems() {
 }
 
 const seconds = (it) => (/second/.test(it.status || '') ? it.status.split(' · ')[0].replace(/ seconds?/, ' s') : '');
-const kindLabel = (it) => (it.kind === '3d' ? '3D' : `4D${seconds(it) ? ` · ${seconds(it)}` : ''}`);
+const kindLabel = (it) => (it.kind === '3d' ? '3D' : `4DGS${seconds(it) ? ` · ${seconds(it)}` : ''}`);
 const subLabel = (it) => String(it.status || '').replace(/ seconds?/, ' s').replace(' download', '');
 
 function card(it, i) {
@@ -30,11 +29,10 @@ function card(it, i) {
   const live = it.kind === '3d' ? ` data-live="${esc(it.scene)}"` : '';
   // 4D cards loop a short recording of the clip (card.mp4, beside its scene.json): the full files are far too big for a card
   const clip = it.kind === '4d' ? ` data-clip="${esc(it.scene.replace('scene.json', 'card.mp4'))}"` : '';
-  return `<li><a class="card" href="gallery.html#${esc(it.name)}" data-name="${esc(it.name)}"${live}${clip}>
-  <img src="${esc(it.poster)}" alt="${esc(it.alt || it.title)}" width="1440" height="900" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"${focus}>
-  <span class="card-kind">${esc(kindLabel(it))}</span>
-  <span class="card-body"><span class="card-title">${esc(it.title)}</span><span class="card-sub">${esc(subLabel(it))}</span></span>
-  <span class="card-go">${CUBE}</span>
+  return `<li data-kind="${it.kind}"><a class="card" href="gallery.html#${esc(it.name)}" data-name="${esc(it.name)}"${live}${clip}>
+  <span class="card-media"><img src="${esc(it.poster)}" alt="${esc(it.alt || it.title)}" width="1440" height="900" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"${focus}></span>
+  <span class="card-title">${esc(it.title)}</span>
+  <span class="card-sub">${it.kind === '3d' ? '3D' : '4DGS'} · ${esc(subLabel(it))}</span>
 </a></li>`;
 }
 
@@ -65,7 +63,7 @@ async function liveCard(el) {
 
   const camera = new pc.Entity('camera');
   // the field of view is measured across the card, so a wide subject still fits the portrait shape
-  camera.addComponent('camera', { clearColor: new pc.Color(0.02, 0.027, 0.055), fov: scene.fov || 40, horizontalFov: true, nearClip: 0.01, farClip: 1000 });
+  camera.addComponent('camera', { clearColor: new pc.Color(0.067, 0.067, 0.063), fov: scene.fov || 40, horizontalFov: true, nearClip: 0.01, farClip: 1000 });
   app.root.addChild(camera);
 
   const asset = new pc.Asset('card', 'gsplat', { url: new URL(scene.file, url).href }, { decompress: true });   // loaded the way the viewer loads it
@@ -87,7 +85,7 @@ async function liveCard(el) {
     // draw only while the card can be seen: not scrolled away, and not behind the full-screen viewer
     app.autoRender = onScreen && !document.documentElement.classList.contains('viewer-open');
     if (!app.autoRender) return;
-    yaw = (yaw + Math.min(dt, 0.1) * TURN) % 360;
+    if (!paused()) yaw = (yaw + Math.min(dt, 0.1) * TURN) % 360;
     spin.setFromAxisAngle(pc.Vec3.UP, yaw).transformVector(offset, turned);
     camera.setPosition(turned.add(target));
     camera.lookAt(target, pc.Vec3.UP);
@@ -107,7 +105,40 @@ function clipCard(el) {
   video.addEventListener('playing', () => video.classList.add('is-ready'));
   video.addEventListener('error', () => video.remove());        // no recording: the poster stays
   el.querySelector('img').after(video);
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }).observe(el);
+  let onScreen = false;
+  const sync = () => { if (onScreen && !paused()) video.play().catch(() => {}); else video.pause(); };
+  // a paused card still shows the first moment of its clip
+  video.addEventListener('loadeddata', () => video.classList.add('is-ready'));
+  video.preload = 'auto';
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(el);
+  addEventListener('motionchange', sync);
+}
+
+// the visitor's own pause, remembered on this device
+const paused = () => document.documentElement.classList.contains('motion-off');
+function initControls() {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const buttons = document.querySelectorAll('[data-motion]');
+  const set = (off) => {
+    document.documentElement.classList.toggle('motion-off', off);
+    buttons.forEach((b) => { b.textContent = off ? 'Play all' : 'Pause all'; });
+    dispatchEvent(new Event('motionchange'));
+  };
+  let stored = false;
+  try { stored = localStorage.getItem('sp-motion') === 'off'; } catch { /* private window */ }
+  set(stored);
+  buttons.forEach((b) => {
+    b.hidden = still;                              // nothing moves for these visitors anyway
+    b.addEventListener('click', () => {
+      set(!paused());
+      try { localStorage.setItem('sp-motion', paused() ? 'off' : 'on'); } catch { /* private window */ }
+    });
+  });
+  const chips = document.querySelectorAll('[data-filter]');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    document.querySelectorAll('.grid > li[data-kind]').forEach((li) => { li.hidden = c.dataset.filter !== 'all' && li.dataset.kind !== c.dataset.filter; });
+  }));
 }
 
 // load a card once it comes on screen; visitors who ask for less motion or less data keep the still poster
@@ -118,7 +149,7 @@ function initLiveCards() {
       if (!e.isIntersecting) continue;
       io.unobserve(e.target);
       if (e.target.dataset.clip) clipCard(e.target);
-      else liveCard(e.target).catch((err) => console.warn('3D card', err));
+      else Promise.resolve(window.splatDone).then(() => liveCard(e.target)).catch((err) => console.warn('3D card', err));
     }
   }, { rootMargin: '100px' });
   document.querySelectorAll('.card[data-live], .card[data-clip]').forEach((el) => io.observe(el));
@@ -126,7 +157,7 @@ function initLiveCards() {
 
 // ---------- the viewer ----------
 let playerModule;
-const loadPlayer = () => (playerModule ||= import('../4dgs/player.js?v=5'));
+const loadPlayer = () => (playerModule ||= import('../4dgs/player.js?v=9'));
 
 function initViewer(items) {
   const byName = new Map(items.map((it) => [it.name, it]));
@@ -255,6 +286,7 @@ for (const ul of document.querySelectorAll('[data-cards]')) {
   ul.innerHTML = items.slice(0, n).map(card).join('');
 }
 if (document.querySelector('[data-cards][data-viewer]') && items.length) initViewer(items);
+initControls();
 initLiveCards();
 
 // pictures fade in as they arrive instead of popping in

@@ -28,7 +28,7 @@ async function download(urls, total, onProgress) {
   const chunks = [];
   for (const url of urls) {
     const r = await fetch(url);
-    if (!r.ok) throw new Error('The 4D file could not be loaded.');
+    if (!r.ok) throw new Error('The 4DGS file could not be loaded.');
     const reader = r.body.getReader();
     for (;;) {
       const { done, value } = await reader.read();
@@ -47,7 +47,7 @@ async function download(urls, total, onProgress) {
 // moment relative to the base, so the player can jump anywhere).
 async function fetchF4D3(pc, app, urls, total, sogUrl, onProgress) {
   const file = await download(urls, total, onProgress);
-  if (String.fromCharCode(...file.subarray(0, 4)) !== 'F4D3') throw new Error('Not a 4D file.');
+  if (String.fromCharCode(...file.subarray(0, 4)) !== 'F4D3') throw new Error('Not a 4DGS file.');
   const hl = new DataView(file.buffer, file.byteOffset).getUint32(4, true);
   const h = JSON.parse(new TextDecoder().decode(file.subarray(8, 8 + hl)));
   let off = 8 + hl;
@@ -156,7 +156,7 @@ async function advance3(dec, k) {
 // Splats outside their lifetime are left out of that moment altogether.
 async function fetchF4ST(urls, total, onProgress) {
   const file = await download(urls, total, onProgress);
-  if (String.fromCharCode(...file.subarray(0, 4)) !== 'F4ST') throw new Error('Not a spacetime 4D file.');
+  if (String.fromCharCode(...file.subarray(0, 4)) !== 'F4ST') throw new Error('Not a 4DGS file.');
   const hl = new DataView(file.buffer, file.byteOffset).getUint32(4, true);
   const h = JSON.parse(new TextDecoder().decode(file.subarray(8, 8 + hl)));
   const raw = await gunzip(file.subarray(8 + hl));
@@ -283,7 +283,7 @@ async function fetchF4D(urls, total, onProgress) {
   let raw = file, blocks;
   const v2 = String.fromCharCode(...file.subarray(0, 4)) === 'F4D2';
   if (!v2) { raw = await gunzip(file); file = null; }
-  if (!['F4D1', 'F4D2'].includes(String.fromCharCode(...raw.subarray(0, 4)))) throw new Error('Not a 4D file.');
+  if (!['F4D1', 'F4D2'].includes(String.fromCharCode(...raw.subarray(0, 4)))) throw new Error('Not a 4DGS file.');
   const hl = new DataView(raw.buffer, raw.byteOffset).getUint32(4, true);
   const h = JSON.parse(new TextDecoder().decode(raw.subarray(8, 8 + hl)));
   const sizes = v2 ? h.z_bytes : h.block_bytes;
@@ -343,7 +343,7 @@ class Player {
     this.speed = 1;
     this.initSpeedDial();
     // view buttons are rebuilt for each item (a clip may have more or fewer cameras), so listen on the player
-    root.addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b && this.live) { this.goTo(b.dataset.view); this.holdSpin(); } });
+    root.addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b && this.live) { this.pickView(b.dataset.view); this.holdSpin(); } });
     Player.all.push(this);
     root.addEventListener('keydown', (e) => {
       if (!this.live || !e.target.classList.contains('s4d-canvas')) return;
@@ -370,12 +370,13 @@ class Player {
     if (this.ar || root.querySelector('.s4d-pass, .s4d-hands, .s4d-teach')) this.initAR();
     // data-autoload: start loading as soon as the page has loaded (skipped when the visitor asked to save data)
     if ('autoload' in root.dataset && !navigator.connection?.saveData) {
+      const start = () => Promise.resolve(window.splatDone).then(() => this.start());   // after the page-open effect
       if (root.dataset.autoload === 'visible') {
         // start when the player is on screen; every item swiped to afterwards loads by itself too
-        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); this.start(); } }, { threshold: 0.3 });
+        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); start(); } }, { threshold: 0.3 });
         io.observe(root);
       } else {
-        const go = () => setTimeout(() => this.start(), 300);
+        const go = () => setTimeout(start, 300);
         document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
       }
     }
@@ -1112,6 +1113,7 @@ class Player {
 
   teardown() {
     this.gen++; this.live = false; this.playing = false;
+    this.splat?.cancel(); this.splat = null;
     if (this.app) {
       for (const f of this.cache.values()) if (!f.live) { f.e.destroy(); f.res.destroy?.(); }
       this.dropLive();
@@ -1134,7 +1136,10 @@ class Player {
     const btn = this.$('.s4d-start'), gen = ++this.gen;
     btn.disabled = true;
     this.root.classList.add('is-loading');
+    // opened from the gallery: the splat effect is the loading bar (scripts/splat-in.js)
+    const load = this.splat = this.root.closest('.viewer') ? window.splatLoad?.(this.root, this.$('img.s4d-poster')) : null;
     try {
+      await load?.ready;
       const scene = await (await fetch(this.sceneUrl)).json();
       if (gen !== this.gen) return;
       this.scene = scene;
@@ -1146,7 +1151,7 @@ class Player {
       this.appGen = gen;
       if (gen !== this.gen) return this.dropStale(gen);
       const urls = (scene.parts || [scene.file]).map((p) => new URL(p, this.sceneUrl));
-      const progress = (p) => { if (gen !== this.gen) return; this.$('.s4d-bar > div').style.width = `${Math.round(p * 100)}%`; this.$('.s4d-status').textContent = `Loading ${Math.round(p * 100)}%`; };
+      const progress = (p) => { if (gen !== this.gen) return; this.$('.s4d-bar > div').style.width = `${Math.round(p * 100)}%`; this.$('.s4d-status').textContent = `Loading ${Math.round(p * 100)}%`; load?.progress(p); };
       const dec = scene.format === 'sog'
         ? await fetchSOG(this.pc, this.app, urls[0].href, scene.bytes, progress)
         : scene.format === 'f4d3'
@@ -1172,6 +1177,7 @@ class Player {
       if (this.spinAlways && !this.ar) { this.limitOn = false; this.spinYaw = 0; this.setSpin(!this.spinUserOff); }
       else if (!this.ar && this.root.dataset.spin !== 'off') { this.setSpin(true); this.attract = this.spinOn; }
       this.render();
+      load?.done();
     } catch (e) {
       if (gen !== this.gen) return;
       this.teardown();
@@ -1241,6 +1247,25 @@ class Player {
     this.i = 0; this.j = 0; this.cur = 0; this.sub = 1; this.acc = 0; this.dtAvg = 0;
     app.on('update', (dt) => { if (this.lookMode) this.arUpdate(); else this.applyTilt(dt); this.tick(dt); });
     app.start();
+  }
+
+  // a picked view jumps there and "trains" into focus (scripts/splat-in.js, when the page has it)
+  pickView(name) {
+    if (!window.splatReveal || this.lookMode || !this.app || !this.scene.views[name]) return this.goTo(name);
+    const app = this.app, canvas = this.$('.s4d-canvas');
+    this.goTo(name, true);
+    window.splatReveal(this.root, new Promise((resolve) => {
+      let frames = 0;
+      const give = (copy) => { app.off('frameend', grab); resolve(copy); };
+      const grab = () => {                       // the second frame is drawn from the new view
+        if (++frames < 2) return;
+        const copy = Object.assign(document.createElement('canvas'), { width: canvas.width, height: canvas.height });
+        copy.getContext('2d').drawImage(canvas, 0, 0);
+        give(copy);
+      };
+      app.on('frameend', grab);
+      setTimeout(() => give(null), 500);
+    }));
   }
 
   goTo(name, instant = false) {
@@ -1575,7 +1600,7 @@ function postHTML(it, i) {
   const still = it.kind === '3d', id = `post-${esc(it.name)}`;
   const tool = (cls, icon, label, key, pressed) => `<button type="button" class="s4d-${cls}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`} aria-label="${label}" title="${label}${key ? ` (${key})` : ''}"><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[icon]}</svg></button>`;
   const tools = [
-    tool('reset', 'reset', still ? 'Back to the first view' : 'Back to the first view and moment', 'R'),
+    tool('reset', 'reset', still ? 'Back to the first view' : 'Back to the start', 'R'),
     still ? '' : tool('limit', 'limit', 'Filmed views only', 'L', true),
     tool('spin', 'spin', 'Turn around slowly', 'S', false),
     tool('full', 'full', 'Full screen', 'F', false),
@@ -1587,7 +1612,7 @@ function postHTML(it, i) {
   const views = [1, 2, 3, 4].map((n) => `<button type="button" data-view="cam${n}" aria-pressed="${n === 1}">View ${n}</button>`).join('');
   const length = /second/.test(it.status || '') ? it.status.split(' · ')[0] : '';
   const meta = [
-    `<span>${still ? '3DGS' : '4DGS'}${length ? `, ${esc(length)}` : ''}</span>`,
+    `<span>${still ? '3D' : '4DGS'}${length ? `, ${esc(length)}` : ''}</span>`,
     it.ar ? `<a href="${esc(it.ar)}">Open in AR</a>` : '',
     it.usdz ? `<a href="${esc(it.usdz)}" download>USDZ, ${esc(it.usdz_size || '')}</a>` : '',
     it.ar_qr ? `<details class="post-qr"><summary>QR code</summary><div class="post-qr-pop"><img src="${esc(it.ar_qr)}" alt="QR code that opens ${esc(it.title)} in AR on your phone" width="132" height="132" loading="lazy"><p>Scan with your phone to see it in your room. No app needed.</p></div></details>` : '',
@@ -1606,7 +1631,7 @@ function postHTML(it, i) {
     <p class="s4d-hint" aria-hidden="true">Drag to look around · Pinch to zoom</p>
     <div class="s4d-controls">
       <button class="s4d-play" type="button" aria-label="Pause"></button>
-      <input class="s4d-scrub" type="range" min="0" max="0" value="0" aria-label="Moment">
+      <input class="s4d-scrub" type="range" min="0" max="0" value="0" aria-label="Frame">
       <span class="s4d-time">0:00</span>
       <button type="button" class="s4d-speed" aria-label="Playback speed 1×" title="Playback speed">1×</button>
       ${views}

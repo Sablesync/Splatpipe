@@ -31,6 +31,31 @@
     }, { threshold: 0.5 }).observe(tutorial);
   }
 
+  // one prominent download per device: the App Store on iPhone, iPad and iPod, the Windows installer elsewhere
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (apple) {
+    const get = document.querySelector('[data-get]');
+    if (get) {
+      const store = get.querySelector('[data-os="apple"]'), win = get.querySelector('[data-os="windows"]');
+      store.classList.replace('btn-secondary', 'btn-primary');
+      win.classList.replace('btn-primary', 'btn-secondary');
+      get.prepend(store);
+    }
+    const navGet = document.querySelector('.nav-links a.btn');
+    if (navGet) navGet.href = 'https://apps.apple.com/us/app/splatpipe/id6756151582';
+  }
+
+  // "How it works" shows one device at a time, starting with the visitor's own
+  const how = document.querySelector('[data-how]');
+  if (how) {
+    const show = (name) => {
+      how.querySelectorAll('[data-show]').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.show === name)));
+      document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== name; });
+    };
+    how.addEventListener('click', (e) => { const t = e.target.closest('[data-show]'); if (t) show(t.dataset.show); });
+    show(!apple && /Windows/.test(navigator.userAgent) ? 'windows' : 'apple');
+  }
+
   const targets = {
     latest: document.getElementById('latest'),
     all: document.getElementById('releases'),

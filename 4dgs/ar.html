@@ -6,10 +6,12 @@
 <meta name="theme-color" content="#000000">
 <title>4DGS in AR · SplatPipe</title>
 <meta name="description" content="A 4D Gaussian splat of a cook searing steak, played over your phone's live camera. Trained with SplatPipe.">
-<link rel="stylesheet" href="../styles/site.css">
+<link rel="icon" type="image/png" href="../img/app-icon.png">
+<link rel="stylesheet" href="../styles/site.css?v=17">
 <link rel="stylesheet" href="player.css?v=20261202a">
 <script type="importmap">{ "imports": { "playcanvas": "https://cdn.jsdelivr.net/npm/playcanvas@2.24.1/build/playcanvas.min.mjs" } }</script>
-<script type="module" src="player.js?v=20261202a"></script>
+<script type="module" src="player.js?v=20261210c"></script>
+<script src="../scripts/splat-in.js?v=4"></script>
 </head>
 <body class="ar-page">
 <main class="s4d s4d-arview" data-splat4d data-autoload data-ar data-scene="flame_steak_10s/scene.json">
@@ -33,7 +35,7 @@
   <p class="s4d-teachhint" aria-hidden="true">Instructor mode · Your hands show in front of the scene</p>
   <p class="s4d-handnote" role="status"></p>
   <div class="s4d-tools">
-    <button type="button" class="s4d-reset" aria-label="Back to the first view and moment, in front of you" title="Back to the first view and moment, in front of you (R)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6.2A5.2 5.2 0 1 1 3 9.6"/><path d="M3 2.8v3.6h3.6"/></svg></button>
+    <button type="button" class="s4d-reset" aria-label="Back to the start, in front of you" title="Back to the start, in front of you (R)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6.2A5.2 5.2 0 1 1 3 9.6"/><path d="M3 2.8v3.6h3.6"/></svg></button>
     <button type="button" class="s4d-pass" aria-pressed="false" aria-label="Passthrough: see it in your room" title="Passthrough: see it in your room (P)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 5.2V3.4a1.6 1.6 0 0 1 1.6-1.6h1.8M10.8 1.8h1.8a1.6 1.6 0 0 1 1.6 1.6v1.8M14.2 10.8v1.8a1.6 1.6 0 0 1-1.6 1.6h-1.8M5.2 14.2H3.4a1.6 1.6 0 0 1-1.6-1.6v-1.8"/><path d="M8 4.6 11 6.3v3.4L8 11.4 5 9.7V6.3z"/><path d="M5 6.3 8 8l3-1.7M8 8v3.4"/></svg></button>
     <button type="button" class="s4d-flip" aria-label="Switch to the front camera" title="Switch camera"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5h2l1.2-1.6h4.6l1.2 1.6h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/><path d="M5.6 9.4a2.5 2.5 0 0 1 4.2-1.6l.6.6M10.4 8.6a2.5 2.5 0 0 1-4.2 1.6l-.6-.6M10.4 7v1.4H9M5.6 11V9.6H7"/></svg></button>
     <button type="button" class="s4d-hands" aria-pressed="false" aria-label="Hand tracking: pinch in the air to grab" title="Hand tracking: pinch in the air to grab (H)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 8.5V3.2a1 1 0 0 1 2 0v4.3M7.5 7V2.4a1 1 0 0 1 2 0V7M9.5 7V3.2a1 1 0 0 1 2 0v5.3M11.5 6.4a1 1 0 0 1 2 0v3.1a4.6 4.6 0 0 1-4.6 4.6h-.6a4 4 0 0 1-3.3-1.8L3 9.6a1 1 0 0 1 1.6-1.2l.9 1.1"/></svg></button>
@@ -42,7 +44,7 @@
   </div>
   <div class="s4d-controls">
     <button class="s4d-play" type="button" aria-label="Pause"></button>
-    <input class="s4d-scrub" type="range" min="0" max="299" value="0" aria-label="Moment">
+    <input class="s4d-scrub" type="range" min="0" max="299" value="0" aria-label="Frame">
     <span class="s4d-time">0:00</span>
     <button type="button" class="s4d-speed" aria-label="Playback speed 1×" title="Playback speed">1×</button>
     <button type="button" data-view="cam1" aria-pressed="true">View 1</button>

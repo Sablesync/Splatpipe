@@ -6,10 +6,12 @@
 <meta name="theme-color" content="#000000">
 <title>3DGS in AR · SplatPipe</title>
 <meta name="description" content="A 3D Gaussian splat over your phone's live camera. Trained with SplatPipe.">
-<link rel="stylesheet" href="../styles/site.css">
+<link rel="icon" type="image/png" href="../img/app-icon.png">
+<link rel="stylesheet" href="../styles/site.css?v=17">
 <link rel="stylesheet" href="../4dgs/player.css?v=20261202a">
 <script type="importmap">{ "imports": { "playcanvas": "https://cdn.jsdelivr.net/npm/playcanvas@2.24.1/build/playcanvas.min.mjs" } }</script>
-<script type="module" src="../4dgs/player.js?v=20261202a"></script>
+<script type="module" src="../4dgs/player.js?v=20261210c"></script>
+<script src="../scripts/splat-in.js?v=4"></script>
 </head>
 <body class="ar-page">
 <main class="s4d s4d-arview s4d-still" data-splat4d data-autoload data-ar data-scene="truck/scene.json">
@@ -43,7 +45,7 @@
   </div>
   <div class="s4d-controls">
     <button class="s4d-play" type="button" aria-label="Pause"></button>
-    <input class="s4d-scrub" type="range" min="0" max="0" value="0" aria-label="Moment">
+    <input class="s4d-scrub" type="range" min="0" max="0" value="0" aria-label="Frame">
     <span class="s4d-time">0:00</span>
     <button type="button" data-view="cam1" aria-pressed="true">View 1</button>
     <button type="button" data-view="cam2" aria-pressed="false">View 2</button>

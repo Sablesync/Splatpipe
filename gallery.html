@@ -4,29 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gallery · SplatPipe</title>
-<meta name="description" content="Real moments and places captured as 4D and 3D Gaussian splats with SplatPipe. Open one and drag to look around.">
+<meta name="description" content="Real moments and places captured in 3D and 4DGS with SplatPipe. Open one and drag to look around.">
 <link rel="canonical" href="https://sablesync.github.io/Splatpipe/gallery.html">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#05070e">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gallery · SplatPipe">
-<meta property="og:description" content="Real moments and places captured as 4D and 3D Gaussian splats with SplatPipe. Open one and drag to look around.">
+<meta property="og:description" content="Real moments and places captured in 3D and 4DGS with SplatPipe. Open one and drag to look around.">
 <meta property="og:url" content="https://sablesync.github.io/Splatpipe/gallery.html">
 <meta property="og:image" content="https://sablesync.github.io/Splatpipe/img/splatpipe-512.png">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="assets/favicon.ico">
-<link rel="apple-touch-icon" href="img/splatpipe.png">
-<link rel="stylesheet" href="styles/site.css?v=8">
+<link rel="icon" type="image/png" href="img/app-icon.png">
+<link rel="apple-touch-icon" href="img/app-icon.png">
+<link rel="stylesheet" href="styles/site.css?v=17">
 <link rel="stylesheet" href="4dgs/player.css?v=6">
-<script src="scripts/site.js?v=7" defer></script>
+<script src="scripts/site.js?v=9" defer></script>
 <script type="importmap">{ "imports": { "playcanvas": "https://cdn.jsdelivr.net/npm/playcanvas@2.24.1/build/playcanvas.min.mjs" } }</script>
-<script type="module" src="scripts/gallery.js?v=10"></script>
+<script type="module" src="scripts/gallery.js?v=16"></script>
+<script src="scripts/splat-in.js?v=4" data-glow="rgba(106,71,255,.26)"></script>
 </head>
-<body class="dark">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="nav dark">
+<header class="nav">
   <div class="wrap nav-bar">
-    <a class="nav-name" href="index.html"><img src="img/splatpipe.png" alt="" width="28" height="28"><span>SplatPipe</span></a>
+    <a class="nav-name" href="index.html"><img src="img/app-icon.png" alt="" width="28" height="28"><span>SplatPipe</span></a>
     <nav aria-label="Primary">
       <ul class="nav-links">
         <li><a href="updates.html">Updates</a></li>
@@ -37,15 +38,22 @@
   </div>
 </header>
 <main id="main">
-<section class="page-hero center" aria-labelledby="title">
+<section class="gallery-head" aria-labelledby="title">
   <div class="wrap">
-    <p class="eyebrow">Gallery</p>
-    <h1 class="h1" id="title">Made with <span class="grad">SplatPipe.</span></h1>
-    <p class="lead">Open one, then drag to look around. On a phone, try Passthrough to see it in your room.</p>
+    <h1 class="h1" id="title">Gallery</h1>
+    <p class="gallery-lead">Made with SplatPipe. Open one, then drag to look around.</p>
+    <div class="gallery-bar">
+      <div class="tabs" role="group" aria-label="Show">
+        <button type="button" class="tab" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="tab" data-filter="3d" aria-pressed="false">3D</button>
+        <button type="button" class="tab" data-filter="4d" aria-pressed="false">4DGS</button>
+      </div>
+      <button type="button" class="quiet" data-motion hidden></button>
+    </div>
   </div>
 </section>
-<section aria-label="Gallery">
-  <div class="wrap wide">
+<section aria-label="Splats">
+  <div class="wrap">
     <ul class="grid" data-cards data-viewer aria-label="Splats made with SplatPipe"><li><noscript>The gallery needs JavaScript.</noscript></li></ul>
   </div>
 </section>
