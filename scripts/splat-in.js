@@ -1,5 +1,6 @@
 // Splat effect: a picture "trains" from big soft splats to fine ones, then the real thing takes over.
 // Runs on each page as it opens, and (twice as fast) on a splat when it is opened or a view is picked.
+// Text that is hovered or touched gets a short version of it.
 (() => {
   const root = document.documentElement;
   const glowColour = document.currentScript?.dataset.glow;            // the page's top glow, if it has one
@@ -257,6 +258,102 @@
     clearTimeout(failsafe);
     train(canvas.getContext('2d'), stages, 190, () => ended, finish);
   }
+
+  // Text that is hovered or touched re-sharpens for a moment: soft splats that tighten into the real letters.
+  const TEXT = [10, 6, 3.5, 2], EACH = 70;
+  const skip = 'input,textarea,select,canvas,video,img,svg,.s4d,.splat-region,.splat-text';
+  const hasText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim());
+  function target(el) {
+    for (let i = 0; el && el !== document.body && i < 6; i++, el = el.parentElement) {
+      if (el.closest('.s4d') || el.classList.contains('splat-hide')) return null;
+      if (hasText(el) && !el.querySelector(skip)) {
+        while (getComputedStyle(el).display === 'inline' && el.parentElement && el.parentElement !== document.body) el = el.parentElement;   // a whole line, not one span of it
+        return el.querySelector(skip) ? null : el;
+      }
+    }
+    return null;
+  }
+  function textStage(data, w, h, k, step, colour) {                    // soft ellipses only where letters are
+    const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
+    const x = c.getContext('2d'), s = step * k;
+    const alpha = (px, py) => data[4 * (Math.min(h - 1, Math.max(0, py | 0)) * w + Math.min(w - 1, Math.max(0, px | 0))) + 3];
+    for (let gy = -s; gy < h + s; gy += s) {
+      for (let gx = -s; gx < w + s; gx += s) {
+        const px = gx + (Math.random() - 0.5) * s, py = gy + (Math.random() - 0.5) * s, r = s * 0.7;
+        const a = Math.max(alpha(px, py), alpha(px - r, py), alpha(px + r, py), alpha(px, py - r), alpha(px, py + r));
+        if (a < 40) continue;
+        const angle = Math.random() * Math.PI, cos = Math.cos(angle), sin = Math.sin(angle), long = s * 2.2, short = s * 1.5;
+        x.setTransform(cos, sin, -sin, cos, px, py);
+        x.globalAlpha = Math.min(1, a / 160);
+        x.drawImage(colour, -long / 2, -short / 2, long, short);
+      }
+    }
+    return c;
+  }
+  let busy = null;
+  function splatText(el) {
+    if (busy || !allowed() || ended === false) return;
+    const r = el.getBoundingClientRect(), pad = 4;
+    if (!inView(r) || r.width * r.height > 400000 || !shown(el)) return;
+    const k = Math.min(2, devicePixelRatio || 1), w = Math.ceil((r.width + pad * 2) * k), h = Math.ceil((r.height + pad * 2) * k);
+    const c = Object.assign(document.createElement('canvas'), { className: 'splat-text', width: w, height: h });
+    const f = c.getContext('2d', { willReadFrequently: true });
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+    let colour = '#fff';
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (!n.data.trim() || !shown(n.parentElement)) continue;
+      const s = getComputedStyle(n.parentElement);
+      colour = s.color;
+      f.font = `${s.fontStyle} ${s.fontWeight} ${parseFloat(s.fontSize) * k}px ${s.fontFamily}`;
+      f.fillStyle = s.color; f.textBaseline = 'middle';
+      for (const m of n.data.matchAll(/\S+/g)) {
+        range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+        const q = range.getBoundingClientRect();
+        f.fillText(m[0], (q.left - r.left + pad) * k, (q.top - r.top + pad + q.height / 2) * k, q.width * k);
+      }
+    }
+    const data = f.getImageData(0, 0, w, h).data;
+    const [cr, cg, cb] = (colour.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
+    const dot = sprite(cr | 0, cg | 0, cb | 0);
+    const stages = TEXT.map((step) => textStage(data, w, h, k, step, dot));
+    Object.assign(c.style, { position: 'fixed', left: r.left - pad + 'px', top: r.top - pad + 'px', width: w / k + 'px', height: h / k + 'px', zIndex: 998, pointerEvents: 'none', transition: 'opacity .12s ease-out' });
+    c.setAttribute('aria-hidden', 'true');
+    const x = c.getContext('2d');
+    el.classList.add('splat-hide');
+    document.body.append(c);
+    const t0 = performance.now(), me = {};
+    busy = me;
+    const end = () => {
+      if (busy !== me) return;
+      busy = null;
+      el.classList.remove('splat-hide');
+      c.style.opacity = 0;
+      setTimeout(() => c.remove(), 140);
+    };
+    const draw = (now) => {
+      if (busy !== me) return;
+      const t = Math.max(0, now - t0) / EACH, n = Math.min(stages.length - 1, Math.floor(t));
+      x.clearRect(0, 0, w, h);
+      x.globalAlpha = 1; x.drawImage(stages[n], 0, 0);
+      if (n < stages.length - 1) { x.globalAlpha = t - n; x.drawImage(stages[n + 1], 0, 0); }
+      if (t < stages.length - 0.5) requestAnimationFrame(draw); else end();
+    };
+    requestAnimationFrame(draw);
+    setTimeout(end, EACH * stages.length + 400);
+  }
+  const hide = document.createElement('style');
+  hide.textContent = '.splat-hide,.splat-hide *{color:transparent!important;text-shadow:none!important}';
+  document.head.append(hide);
+  addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const el = target(e.target);
+    if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) splatText(el);
+  }, { passive: true });
+  addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch') return;
+    const el = target(e.target);
+    if (el) splatText(el);
+  }, { passive: true });
 
   const go = () => run().catch((err) => { console.warn('splat-in', err); finish(); });
   if (!page) return;
