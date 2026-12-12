@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "name": "stone",
+   "title": "Stone sculpture",
+   "scene": "3dgs/stone/scene.json",
+   "poster": "3dgs/stone/poster.jpg",
+   "alt": "A weathered stone sculpture on a mossy base, captured as a Gaussian splat",
+   "status": "1.9 MB download",
+   "credit": "Trained into a 3D Gaussian splat with SplatPipe."
+  },
+  {
    "name": "dolly",
    "title": "Dolly",
    "scene": "3dgs/dolly/scene.json",

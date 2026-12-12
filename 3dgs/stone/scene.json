@@ -1,0 +1,97 @@
+{
+ "title": "A weathered stone sculpture on a mossy base, captured as a Gaussian splat",
+ "format": "sog",
+ "file": "stone.sog",
+ "bytes": 1927250,
+ "download_bytes": 1927250,
+ "frames": 1,
+ "fps": 1,
+ "rotation": [
+  0,
+  0,
+  0,
+  1
+ ],
+ "fov": 40,
+ "views": {
+  "cam1": {
+   "position": [
+    1.312,
+    0.727,
+    1.677
+   ],
+   "target": [
+    -0.07,
+    -0.09,
+    0.03
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  "cam2": {
+   "position": [
+    1.577,
+    0.727,
+    -1.352
+   ],
+   "target": [
+    -0.07,
+    -0.09,
+    0.03
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  "cam3": {
+   "position": [
+    -1.452,
+    0.727,
+    -1.617
+   ],
+   "target": [
+    -0.07,
+    -0.09,
+    0.03
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  "cam4": {
+   "position": [
+    -1.717,
+    0.727,
+    1.412
+   ],
+   "target": [
+    -0.07,
+    -0.09,
+    0.03
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "orbit": {
+  "mode": "free"
+ },
+ "ar": {
+  "view": "cam1",
+  "center": [
+   -0.07,
+   -0.09,
+   0.03
+  ]
+ }
+}
