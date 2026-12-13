@@ -42,6 +42,15 @@
    "ar_qr": "3dgs/truck/ar-qr.svg",
    "credit": "Footage: <a href=\"https://www.tanksandtemples.org/\">Tanks and Temples benchmark</a> (Knapitsch et al., SIGGRAPH 2017). Trained into a 3D Gaussian splat with SplatPipe.",
    "focus": "30% 50%"
+  },
+  {
+   "name": "construction",
+   "title": "Construction site",
+   "scene": "3dgs/construction/scene.json",
+   "poster": "3dgs/construction/poster.jpg",
+   "alt": "A construction site, captured as a Gaussian splat",
+   "status": "1.7 MB download",
+   "credit": "Trained into a 3D Gaussian splat with SplatPipe."
   }
  ]
 }
