@@ -84,10 +84,11 @@
 
   function release(r, isLatest) {
     const row = el('article', 'release');
-    row.setAttribute('aria-label', `Version ${r.version}`);
+    row.setAttribute('aria-label', r.label || `Version ${r.version}`);
 
     const meta = el('div', 'release-meta');
-    meta.append(el('p', 'release-ver', `Version ${r.version}`), el('p', 'release-date', when(r.date)));
+    meta.append(el('p', 'release-ver', r.label || `Version ${r.version}`), el('p', 'release-date', when(r.date)));
+    if (r.app) meta.append(el('p', 'release-date', r.app));
     if (isLatest) meta.append(el('span', 'badge', 'Latest'));
 
     const body = el('div', 'release-body');
@@ -120,7 +121,8 @@
     .then((r) => r.json())
     .then(({ releases = [] }) => {
       if (!releases.length) return;
-      versionLabels.forEach((n) => { n.textContent = releases[0].version; });
+      const windows = releases.find((r) => !r.app) || releases[0];   // the download button is the Windows installer
+      versionLabels.forEach((n) => { n.textContent = windows.version; });
       targets.latest?.replaceChildren(release(releases[0], true));
       targets.all?.replaceChildren(...releases.map((r, i) => release(r, i === 0)));
     })

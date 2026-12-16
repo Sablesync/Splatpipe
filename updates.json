@@ -1,6 +1,100 @@
 {
   "releases": [
     {
+      "version": "9",
+      "label": "Build 9",
+      "app": "iPhone, iPad and Mac",
+      "date": "2026-12-16",
+      "title": "Better pan scans, and the first Mac build",
+      "notes": [
+        "Better 3D results from pan footage, where you stand still and turn around.",
+        "First notarized Mac build. It is built for Apple silicon and needs macOS 14 or later."
+      ]
+    },
+    {
+      "version": "8",
+      "label": "Build 8",
+      "app": "iPhone, iPad and Mac",
+      "date": "2026-12-15",
+      "title": "Sharper, more detailed splats",
+      "notes": [
+        "Sharper splats. Training now picks the sharpest frames from your video and skips blurry ones.",
+        "More detail. The trainer works from rough to fine and uses full-detail crops of each frame.",
+        "Less drift. Scans are lined up automatically, so walls and floors stay straight.",
+        "Scan checks. Splatpipe now warns you about problems with a scan before you train it."
+      ]
+    },
+    {
+      "version": "13 Dec",
+      "label": "Update",
+      "app": "iPhone, iPad and Mac",
+      "date": "2026-12-13",
+      "title": "Upgraded capture and reconstruction",
+      "notes": [
+        "A new tracking engine (SLAM) makes capture more reliable.",
+        "Reconstruction is better and more stable."
+      ]
+    },
+    {
+      "version": "7",
+      "label": "Version 7",
+      "app": "iPhone, iPad and Mac",
+      "date": "2026-12-11",
+      "title": "On the App Store",
+      "notes": [
+        "Much bigger improvements to quality across the app.",
+        "Faster video solving, with no loss in quality."
+      ]
+    },
+    {
+      "version": "7 Dec",
+      "label": "Update",
+      "app": "iPhone, iPad and Mac",
+      "date": "2026-12-07",
+      "title": "Video to splat",
+      "notes": [
+        "A new Objects tab.",
+        "Video to splat. Import a video and get a splat.",
+        "Built-in guides that show you how to capture well.",
+        "A better training recipe."
+      ]
+    },
+    {
+      "version": "6 Dec",
+      "label": "Update",
+      "app": "iPhone, iPad and Mac",
+      "date": "2026-12-06",
+      "title": "A huge day: new name, new look, training on your device",
+      "notes": [
+        "New name and look. The app is now Splatpipe, with a new icon of three glassy 3D splats forming an S.",
+        "Train on your device. Gaussian splat training runs in Metal and keeps going in the background.",
+        "Faster training. Several speedups.",
+        "Better colour and detail. The trainer now fixes colour differences between frames and handles how colour changes with viewing angle.",
+        "Live training view. You can watch your splat form in 3D, and a progress pill shows on every screen.",
+        "Import and delete. You can import captures and splat files, and delete ones you don't want.",
+        "Export. Exports are faster and run in the background. New formats are SPZ and USDZ (OpenUSD), and USDZ meshes are coloured from your photos.",
+        "Quick presets. Light, fast splat presets.",
+        "Live SLAM viewer. A see-through mesh shows your camera, path and keyframes.",
+        "Drift report. It shows typical and worst drift in centimetres, with advice.",
+        "Smarter depth. Multi-view depth is on for well-lit scans and off for dim ones."
+      ]
+    },
+    {
+      "version": "5 Dec",
+      "label": "Update",
+      "app": "iPhone, iPad and Mac",
+      "date": "2026-12-05",
+      "title": "Where Splatpipe began",
+      "notes": [
+        "SLAM Capture. A keyframe engine with live guidance while you scan.",
+        "Instant splat. An untrained splat built from LiDAR, with a Metal viewer.",
+        "Splat training on your device. The first Metal trainer, with a fly-through and splat options after capture.",
+        "AI depth. Apple's Depth Anything V2 Small is built in.",
+        "Video import. Plus a PC companion and a Review tab.",
+        "Minimal capture screen. A simpler, RoomPlan-style capture."
+      ]
+    },
+    {
       "version": "2.0",
       "date": "2026-12-03",
       "title": "One app, from video to splat",
