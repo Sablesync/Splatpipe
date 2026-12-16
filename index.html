@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SplatPipe · Gaussian splats on iPhone, iPad and Windows</title>
-<meta name="description" content="SplatPipe makes Gaussian splats on your own device: scan with your iPhone or iPad, or turn videos into 3D splats and 4DGS on your Windows PC.">
+<title>SplatPipe · Gaussian splats on iPhone, iPad and Mac</title>
+<meta name="description" content="SplatPipe makes Gaussian splats on your own device: scan with your iPhone or iPad, or turn videos into 3D splats on your Mac.">
 <link rel="canonical" href="https://sablesync.github.io/Splatpipe/">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#121212">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SplatPipe · Gaussian splats on iPhone, iPad and Windows">
-<meta property="og:description" content="SplatPipe makes Gaussian splats on your own device: scan with your iPhone or iPad, or turn videos into 3D splats and 4DGS on your Windows PC.">
+<meta property="og:title" content="SplatPipe · Gaussian splats on iPhone, iPad and Mac">
+<meta property="og:description" content="SplatPipe makes Gaussian splats on your own device: scan with your iPhone or iPad, or turn videos into 3D splats on your Mac.">
 <meta property="og:url" content="https://sablesync.github.io/Splatpipe/">
 <meta property="og:image" content="https://sablesync.github.io/Splatpipe/img/app-icon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="img/app-icon.png">
 <link rel="apple-touch-icon" href="img/app-icon.png">
 <link rel="stylesheet" href="styles/site.css?v=22">
-<script src="scripts/site.js?v=10" defer></script>
+<script src="scripts/site.js?v=11" defer></script>
 <script type="module" src="scripts/gallery.js?v=19"></script>
 <script src="scripts/splat-in.js?v=5" data-glow="rgba(106,71,255,.26)"></script>
 </head>
@@ -30,7 +30,7 @@
       <ul class="nav-links">
         <li><a href="updates.html">Updates</a></li>
         <li><a href="gallery.html">Gallery</a></li>
-        <li><a class="btn btn-primary btn-sm" href="https://github.com/Sablesync/Splatpipe/releases/latest/download/SplatPipe-Setup.exe">Download</a></li>
+        <li><a class="btn btn-primary btn-sm" href="#download">Download</a></li>
       </ul>
     </nav>
   </div>
@@ -41,16 +41,11 @@
     <img class="hero-logo" src="img/app-icon-512.png" alt="SplatPipe app icon" width="128" height="128">
     <h1 id="title"><span>Reality Capture</span> <span>for immersive tourism and 3D digital marketing</span></h1>
     <p class="lead">Customer ready Physical AI you own</p>
-    <div class="actions" data-get>
-      <a class="btn btn-primary" data-os="windows" href="https://github.com/Sablesync/Splatpipe/releases/latest/download/SplatPipe-Setup.exe">Download for Windows</a>
-      <a class="btn btn-secondary" data-os="apple" href="https://apps.apple.com/us/app/splatpipe/id6756151582" rel="noopener">Download on the App Store</a>
+    <div class="actions" id="download" data-get>
+      <a class="btn btn-primary" data-os="apple" href="https://apps.apple.com/us/app/splatpipe/id6756151582" rel="noopener">Download on the App Store</a>
       <a class="btn btn-secondary" data-os="mac" href="https://github.com/Sablesync/Splatpipe/releases/download/mac-7.0/Splatpipe-Mac.dmg">Download for Mac</a>
     </div>
-    <p class="hero-note">Windows 10 and 11<span class="sep">·</span>Mac with Apple silicon<span class="sep">·</span>version <span data-version>2.0</span></p>
-    <details class="more-info">
-      <summary>Installing on Windows</summary>
-      <p>It installs for you only, with no admin needed. The first launch downloads about 0.7&nbsp;GB of tools. If Windows SmartScreen warns, choose <em>More info</em>, then <em>Run anyway</em>.</p>
-    </details>
+    <p class="hero-note">iPhone and iPad<span class="sep">·</span>Mac with Apple silicon, macOS 14 or later</p>
   </div>
 </section>
 
@@ -72,10 +67,6 @@
   <div class="wrap">
     <div class="section-head">
       <h2 class="h2" id="how">How it works</h2>
-      <div class="tabs" role="group" aria-label="Your device" data-how>
-        <button type="button" class="tab" data-show="apple" aria-pressed="true">iPhone and iPad</button>
-        <button type="button" class="tab" data-show="windows" aria-pressed="false">Windows</button>
-      </div>
     </div>
     <div data-panel="apple">
       <ol class="steps">
@@ -90,14 +81,6 @@
           <p>Full capture needs an iPhone or iPad with LiDAR, and Object Capture needs iOS 26 or later. Without LiDAR you can still import videos, train and view splats, with reduced capture features.</p>
         </details>
       </div>
-    </div>
-    <div data-panel="windows" hidden>
-      <ol class="steps">
-        <li class="step"><h3>Install</h3><p>Run the installer. SplatPipe sets up everything it needs by itself.</p></li>
-        <li class="step"><h3>Add a video</h3><p>Pick 3D or 4DGS, and drop in your footage.</p></li>
-        <li class="step"><h3>Press Run</h3><p>Watch it work. When it finishes, your splat is waiting in Recent Results.</p></li>
-      </ol>
-      <div class="how-foot"><a class="btn btn-secondary" href="https://github.com/Sablesync/Splatpipe/releases/latest/download/SplatPipe-Setup.exe">Download for Windows</a></div>
     </div>
   </div>
 </section>

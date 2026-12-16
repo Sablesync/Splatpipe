@@ -31,15 +31,14 @@
     }, { threshold: 0.5 }).observe(tutorial);
   }
 
-  // one prominent download per device: the App Store on iPhone, iPad and iPod, the Windows installer elsewhere
+  // one prominent download per device: the App Store on iPhone, iPad and iPod, the Mac disk image on a Mac
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   if (apple) {
     const get = document.querySelector('[data-get]');
     if (get) {
-      const store = get.querySelector('[data-os="apple"]'), win = get.querySelector('[data-os="windows"]');
+      const store = get.querySelector('[data-os="apple"]');
       get.querySelector('[data-os="mac"]')?.remove();   // a phone or iPad cannot install the Mac app
       store.classList.replace('btn-secondary', 'btn-primary');
-      win.classList.replace('btn-primary', 'btn-secondary');
       get.prepend(store);
     }
     const navGet = document.querySelector('.nav-links a.btn');
@@ -49,8 +48,8 @@
   // on a Mac the disk image is the main download
   if (!apple && /Macintosh/.test(navigator.userAgent)) {
     const get = document.querySelector('[data-get]');
-    const mac = get?.querySelector('[data-os="mac"]'), win = get?.querySelector('[data-os="windows"]');
-    if (mac && win) { mac.classList.replace('btn-secondary', 'btn-primary'); win.classList.replace('btn-primary', 'btn-secondary'); get.prepend(mac); }
+    const mac = get?.querySelector('[data-os="mac"]'), store = get?.querySelector('[data-os="apple"]');
+    if (mac && store) { mac.classList.replace('btn-secondary', 'btn-primary'); store.classList.replace('btn-primary', 'btn-secondary'); get.prepend(mac); }
   }
 
   // "How it works" shows one device at a time, starting with the visitor's own
