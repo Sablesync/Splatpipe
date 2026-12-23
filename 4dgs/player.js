@@ -153,6 +153,7 @@ async function advance3(dec, k) {
 // F4ST (spacetime 4DGS, made by SplatPipe's export_spacetime.py): every splat is stored once with a centre time, a
 // lifetime and a velocity, so any moment is worked out on the spot (continuous time: any speed, any frame rate).
 //   position at t = mean + velocity * (t - centre)      opacity at t = opacity * exp(-0.5 * ((t - centre) / lifetime)^2)
+// Version 2 (Splatpipe app) adds a hold time: fully solid while |t - centre| <= hold, and only then the fade. Older files have none.
 // Splats outside their lifetime are left out of that moment altogether.
 async function fetchF4ST(urls, total, onProgress) {
   const file = await download(urls, total, onProgress);
@@ -172,8 +173,9 @@ async function fetchF4ST(urls, total, onProgress) {
     off += bytes;
   }
   // each splat's alive window (opacity above 1/255): |t - centre| < 3.33 x lifetime; sorted by start for quick lookups
+  if (!col.hold) col.hold = new Float32Array(n);
   const lo = new Float32Array(n), hi = new Float32Array(n);
-  for (let i = 0; i < n; i++) { const w = 3.33 * col.dur[i]; lo[i] = col.tau[i] - w; hi[i] = col.tau[i] + w; }
+  for (let i = 0; i < n; i++) { const w = col.hold[i] + 3.33 * col.dur[i]; lo[i] = col.tau[i] - w; hi[i] = col.tau[i] + w; }
   const perm = Uint32Array.from({ length: n }, (_, i) => i).sort((a, b) => lo[a] - lo[b]);
   // store the splats in that order, so each moment reads and writes memory in runs instead of jumping around
   for (const p of Object.keys(col)) { const a = col[p], b = new Float32Array(n); for (let i = 0; i < n; i++) b[i] = a[perm[i]]; col[p] = b; }
@@ -190,9 +192,9 @@ function buildST(pc, dec, t) {
   let m = 0;
   for (let j = 0; j < order.length; j++) { const i = order[j]; if (lo[i] > t) break; if (hi[i] >= t) buf[m++] = i; }
   const idx = buf.subarray(0, m), arrs = Object.fromEntries(out.map((p) => [p, new Float32Array(m)]));
-  const { x, y, z, vx, vy, vz, tau, dur, opacity } = col;
+  const { x, y, z, vx, vy, vz, tau, dur, hold, opacity } = col;
   for (let k = 0; k < m; k++) {
-    const i = idx[k], dt = t - tau[i], life = Math.exp(-0.5 * (dt / dur[i]) ** 2);
+    const i = idx[k], dt = t - tau[i], life = Math.exp(-0.5 * (Math.max(0, Math.abs(dt) - hold[i]) / dur[i]) ** 2);
     arrs.x[k] = x[i] + vx[i] * dt; arrs.y[k] = y[i] + vy[i] * dt; arrs.z[k] = z[i] + vz[i] * dt;
     const o = Math.min(1 - 1e-6, Math.max(1e-6, life / (1 + Math.exp(-opacity[i]))));
     arrs.opacity[k] = Math.log(o / (1 - o));
@@ -229,11 +231,11 @@ function setSTLive(L, t) {
   const t0 = performance.now();
   const { col, lo, hi, order } = L.dec, { A, C, sig, H } = L, centers = L.res.centers;
   for (let k = 0; k < L.nAlive; k++) C[L.alive[k] * 4 + 3] = 0;           // last moment's splats: off
-  const { x, y, z, vx, vy, vz, tau, dur } = col, nx = L.next;
+  const { x, y, z, vx, vy, vz, tau, dur, hold } = col, nx = L.next;
   let m = 0;
   for (let j = 0; j < order.length; j++) {
     const i = order[j]; if (lo[i] > t) break; if (hi[i] < t) continue;
-    const dt = t - tau[i], life = Math.exp(-0.5 * (dt / dur[i]) ** 2);
+    const dt = t - tau[i], life = Math.exp(-0.5 * (Math.max(0, Math.abs(dt) - hold[i]) / dur[i]) ** 2);
     const px = x[i] + vx[i] * dt, py = y[i] + vy[i] * dt, pz = z[i] + vz[i] * dt;
     A[i * 4] = px; A[i * 4 + 1] = py; A[i * 4 + 2] = pz;
     centers[i * 3] = px; centers[i * 3 + 1] = py; centers[i * 3 + 2] = pz;

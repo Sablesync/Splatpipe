@@ -1,0 +1,97 @@
+{
+ "title": "A walk through a construction site",
+ "format": "sog",
+ "file": "construction-walk.sog",
+ "bytes": 5311563,
+ "download_bytes": 5311563,
+ "frames": 1,
+ "fps": 1,
+ "rotation": [
+  1,
+  0,
+  0,
+  0
+ ],
+ "fov": 60,
+ "views": {
+  "cam1": {
+   "position": [
+    8.189,
+    2.722,
+    3.785
+   ],
+   "target": [
+    8.853,
+    2.572,
+    4.785
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  "cam2": {
+   "position": [
+    14.472,
+    1.489,
+    13.245
+   ],
+   "target": [
+    13.808,
+    1.339,
+    12.245
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  "cam3": {
+   "position": [
+    11.331,
+    2.453,
+    8.515
+   ],
+   "target": [
+    11.995,
+    2.303,
+    9.515
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  "cam4": {
+   "position": [
+    11.331,
+    2.453,
+    8.515
+   ],
+   "target": [
+    10.667,
+    2.303,
+    7.516
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "orbit": {
+  "mode": "free"
+ },
+ "ar": {
+  "view": "cam3",
+  "center": [
+   11.331,
+   -2.87,
+   8.515
+  ]
+ }
+}
