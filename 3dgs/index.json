@@ -72,19 +72,19 @@
   },
   {
    "name": "room-one",
-   "title": "Room",
+   "title": "Garage",
    "scene": "3dgs/room-one/scene.json",
    "poster": "3dgs/room-one/poster.jpg",
-   "alt": "An indoor room, captured as a Gaussian splat",
+   "alt": "A garage, captured as a Gaussian splat",
    "status": "5.6 MB download",
    "credit": "Trained into a 3D Gaussian splat with SplatPipe."
   },
   {
    "name": "room-two",
-   "title": "Room, second view",
+   "title": "Office space",
    "scene": "3dgs/room-two/scene.json",
    "poster": "3dgs/room-two/poster.jpg",
-   "alt": "An indoor room, captured as a Gaussian splat",
+   "alt": "An office space, captured as a Gaussian splat",
    "status": "5.9 MB download",
    "credit": "Trained into a 3D Gaussian splat with SplatPipe."
   }
