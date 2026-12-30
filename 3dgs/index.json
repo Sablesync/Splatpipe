@@ -1,13 +1,34 @@
 {
  "items": [
   {
+   "name": "mt-rwenzori-uganda",
+   "title": "Mt. Rwenzori, Uganda",
+   "scene": "3dgs/mt-rwenzori-uganda/scene.json",
+   "poster": "3dgs/mt-rwenzori-uganda/poster.jpg",
+   "alt": "Fly by of Mt. Rwenzori",
+   "status": "4.2 MB download",
+   "credit": "Splatpipe (software) Data by: Copernicus Sentinel data (2017–2026) and Copernicus DEM",
+   "order": 1
+  },
+  {
+   "name": "mt-elgon-uganda",
+   "title": "Mt. Elgon, Uganda",
+   "scene": "3dgs/mt-elgon-uganda/scene.json",
+   "poster": "3dgs/mt-elgon-uganda/poster.jpg",
+   "alt": "Fly by of Mt. Elgon in Uganda.",
+   "status": "4.3 MB download",
+   "credit": "Splatpipe 2026 (Software)  Data by: Copernicus Sentinel data (2017–2026) and Copernicus DEM",
+   "order": 2
+  },
+  {
    "name": "stone",
    "title": "Stone sculpture",
    "scene": "3dgs/stone/scene.json",
    "poster": "3dgs/stone/poster.jpg",
    "alt": "A weathered stone sculpture on a mossy base, captured as a Gaussian splat",
    "status": "1.9 MB download",
-   "credit": "Trained into a 3D Gaussian splat with SplatPipe."
+   "credit": "Trained into a 3D Gaussian splat with SplatPipe.",
+   "order": 4
   },
   {
    "name": "dolly",
@@ -17,16 +38,8 @@
    "alt": "Dolly, a plush donkey on a green stool, captured as a Gaussian splat",
    "status": "0.4 MB download",
    "credit": "Trained into a 3D Gaussian splat with SplatPipe.",
-   "focus": "50% 50%"
-  },
-  {
-   "name": "hallway",
-   "title": "Hallway",
-   "scene": "3dgs/hallway/scene.json",
-   "poster": "3dgs/hallway/poster.jpg",
-   "alt": "An indoor floor with several corridors, captured as a Gaussian splat",
-   "status": "5.9 MB download",
-   "credit": "Trained into a 3D Gaussian splat with SplatPipe."
+   "focus": "50% 50%",
+   "order": 6
   },
   {
    "name": "truck",
@@ -41,16 +54,8 @@
    "ar": "3dgs/ar.html?s=truck",
    "ar_qr": "3dgs/truck/ar-qr.svg",
    "credit": "Footage: <a href=\"https://www.tanksandtemples.org/\">Tanks and Temples benchmark</a> (Knapitsch et al., SIGGRAPH 2017). Trained into a 3D Gaussian splat with SplatPipe.",
-   "focus": "30% 50%"
-  },
-  {
-   "name": "construction",
-   "title": "Construction site",
-   "scene": "3dgs/construction/scene.json",
-   "poster": "3dgs/construction/poster.jpg",
-   "alt": "A construction site, captured as a Gaussian splat",
-   "status": "1.7 MB download",
-   "credit": "Trained into a 3D Gaussian splat with SplatPipe."
+   "focus": "30% 50%",
+   "order": 8
   },
   {
    "name": "building",
@@ -59,16 +64,8 @@
    "poster": "3dgs/building/poster.jpg",
    "alt": "A building corridor with white walls and a dark floor, captured as a Gaussian splat",
    "status": "5.7 MB download",
-   "credit": "Trained into a 3D Gaussian splat with SplatPipe."
-  },
-  {
-   "name": "construction-walk",
-   "title": "Construction walk",
-   "scene": "3dgs/construction-walk/scene.json",
-   "poster": "3dgs/construction-walk/poster.jpg",
-   "alt": "A walk through a construction site, captured as a Gaussian splat",
-   "status": "5.3 MB download",
-   "credit": "Trained into a 3D Gaussian splat with SplatPipe."
+   "credit": "Trained into a 3D Gaussian splat with SplatPipe.",
+   "order": 10
   },
   {
    "name": "room-one",
@@ -77,16 +74,8 @@
    "poster": "3dgs/room-one/poster.jpg",
    "alt": "A garage, captured as a Gaussian splat",
    "status": "5.6 MB download",
-   "credit": "Trained into a 3D Gaussian splat with SplatPipe."
-  },
-  {
-   "name": "room-two",
-   "title": "Office space",
-   "scene": "3dgs/room-two/scene.json",
-   "poster": "3dgs/room-two/poster.jpg",
-   "alt": "An office space, captured as a Gaussian splat",
-   "status": "5.9 MB download",
-   "credit": "Trained into a 3D Gaussian splat with SplatPipe."
+   "credit": "Trained into a 3D Gaussian splat with SplatPipe.",
+   "order": 11
   }
  ]
 }

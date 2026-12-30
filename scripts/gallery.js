@@ -17,7 +17,8 @@ async function loadItems() {
   }));
   const items = [];
   for (let i = 0, n = Math.max(0, ...groups.map((g) => g.length)); i < n; i++) for (const g of groups) if (g[i]) items.push(g[i]);
-  return items;
+  // an order saved from the dashboard wins over taking turns
+  return items.sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9));
 }
 
 const seconds = (it) => (/second/.test(it.status || '') ? it.status.split(' · ')[0].replace(/ seconds?/, ' s') : '');

@@ -1,0 +1,31 @@
+{
+ "title": "Mt. Rwenzori, Uganda",
+ "format": "sog",
+ "file": "mt-rwenzori-uganda.sog",
+ "bytes": 4215203,
+ "frames": 1,
+ "fov": 40,
+ "rotation": [
+  0,
+  0,
+  0,
+  1
+ ],
+ "views": {
+  "cam1": {
+   "position": [
+    4.30610466003418,
+    2.274862051010132,
+    4.249135494232178
+   ],
+   "target": [
+    -0.20879550278186798,
+    -0.14454832673072815,
+    -0.2729731500148773
+   ]
+  }
+ },
+ "orbit": {
+  "mode": "free"
+ }
+}
