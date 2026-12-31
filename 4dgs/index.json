@@ -11,7 +11,7 @@
    "ar_qr": "4dgs/flame_steak_10s/ar-qr.svg",
    "credit": "Footage: <a href=\"https://github.com/facebookresearch/Neural_3D_Video\">Neural 3D Video dataset</a> (Li et al., CVPR 2022, Meta), <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>. Trained into a 4D Gaussian splat with SplatPipe.",
    "focus": "63% 50%",
-   "order": 3
+   "order": 5
   },
   {
    "name": "cut_roasted_beef_10s",
@@ -25,7 +25,7 @@
    "ar_qr": "4dgs/cut_roasted_beef_10s/ar-qr.svg",
    "credit": "Lichtfeld Studio Splatpipe Plugin (Software). Footage: <a href=\"https://github.com/facebookresearch/Neural_3D_Video\">Neural 3D Video dataset</a> (Li et al., CVPR 2022, Meta), <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>. Trained into a 4D Gaussian splat with SplatPipe.",
    "focus": "60% 50%",
-   "order": 5
+   "order": 7
   },
   {
    "name": "coffee_martini_3s",
@@ -39,7 +39,7 @@
    "ar_qr": "4dgs/coffee_martini_3s/ar-qr.svg",
    "credit": "Footage: <a href=\"https://github.com/facebookresearch/Neural_3D_Video\">Neural 3D Video dataset</a> (Li et al., CVPR 2022, Meta), <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>. Trained into a 4D Gaussian splat with SplatPipe.",
    "focus": "68% 50%",
-   "order": 7
+   "order": 9
   },
   {
    "name": "enerf_actor_10s",
@@ -52,7 +52,7 @@
    "ar_qr": "4dgs/enerf_actor_10s/ar-qr.svg",
    "credit": "Footage: <a href=\"https://github.com/zju3dv/ENeRF\">ENeRF-Outdoor dataset</a> (Lin et al., SIGGRAPH Asia 2022, Zhejiang University). Trained into a 4D Gaussian splat with SplatPipe.",
    "focus": "50% 50%",
-   "order": 9
+   "order": 11
   }
  ]
 }

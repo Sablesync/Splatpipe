@@ -1,6 +1,26 @@
 {
  "items": [
   {
+   "name": "renton-wa",
+   "title": "Renton, WA",
+   "scene": "3dgs/renton-wa/scene.json",
+   "poster": "3dgs/renton-wa/poster.jpg",
+   "alt": "Aerial Photo and Laser Scan:",
+   "status": "11 MB download",
+   "credit": "Splatpipe (Software) Data by: USGS, USDA, © OpenStreetMap contributors, Overture Maps, Microsoft, Esri (CC BY 4.0,\n  modified)",
+   "order": 1
+  },
+  {
+   "name": "ballard-seattle",
+   "title": "Ballard, WA",
+   "scene": "3dgs/ballard-seattle/scene.json",
+   "poster": "3dgs/ballard-seattle/poster.jpg",
+   "alt": "Drone photos and Laser scanned",
+   "status": "5.9 MB download",
+   "credit": "Splatpipe (Software) Data by: Autonomous Imagery / OpenAerialMap (CC BY 4.0, modified), USGS, USDA, © OpenStreetMap\n    contributors, Overture Maps, Microsoft, Esri",
+   "order": 2
+  },
+  {
    "name": "mt-rwenzori-uganda",
    "title": "Mt. Rwenzori, Uganda",
    "scene": "3dgs/mt-rwenzori-uganda/scene.json",
@@ -8,7 +28,7 @@
    "alt": "Fly by of Mt. Rwenzori",
    "status": "4.2 MB download",
    "credit": "Splatpipe (software) Data by: Copernicus Sentinel data (2017–2026) and Copernicus DEM",
-   "order": 1
+   "order": 3
   },
   {
    "name": "mt-elgon-uganda",
@@ -18,7 +38,7 @@
    "alt": "Fly by of Mt. Elgon in Uganda.",
    "status": "4.3 MB download",
    "credit": "Splatpipe 2026 (Software)  Data by: Copernicus Sentinel data (2017–2026) and Copernicus DEM",
-   "order": 2
+   "order": 4
   },
   {
    "name": "stone",
@@ -28,7 +48,7 @@
    "alt": "A weathered stone sculpture on a mossy base, captured as a Gaussian splat",
    "status": "1.9 MB download",
    "credit": "Trained into a 3D Gaussian splat with SplatPipe.",
-   "order": 4
+   "order": 6
   },
   {
    "name": "dolly",
@@ -39,7 +59,7 @@
    "status": "0.4 MB download",
    "credit": "Trained into a 3D Gaussian splat with SplatPipe.",
    "focus": "50% 50%",
-   "order": 6
+   "order": 8
   },
   {
    "name": "truck",
@@ -55,7 +75,7 @@
    "ar_qr": "3dgs/truck/ar-qr.svg",
    "credit": "Footage: <a href=\"https://www.tanksandtemples.org/\">Tanks and Temples benchmark</a> (Knapitsch et al., SIGGRAPH 2017). Trained into a 3D Gaussian splat with SplatPipe.",
    "focus": "30% 50%",
-   "order": 8
+   "order": 10
   },
   {
    "name": "building",
@@ -65,7 +85,7 @@
    "alt": "A building corridor with white walls and a dark floor, captured as a Gaussian splat",
    "status": "5.7 MB download",
    "credit": "Trained into a 3D Gaussian splat with SplatPipe.",
-   "order": 10
+   "order": 12
   },
   {
    "name": "room-one",
@@ -75,7 +95,7 @@
    "alt": "A garage, captured as a Gaussian splat",
    "status": "5.6 MB download",
    "credit": "Trained into a 3D Gaussian splat with SplatPipe.",
-   "order": 11
+   "order": 13
   }
  ]
 }
